@@ -16,7 +16,7 @@
   }
   // Com o código da oficina no config.js, "Agendar" abre a página de pedido (cai direto no app da oficina).
   var dom = (CFG.dominio || '').replace(/^www\./, ''), naRaiz = dom && location.hostname.replace(/^www\./, '') === dom;
-  var baseApp = (CFG.appUrl || 'https://vazautomec.vercel.app/').replace(/\/?$/, '/');
+  var baseApp = (CFG.appUrl || new URL('app/', location.href.split('#')[0].split('?')[0]).href).replace(/\/?$/, '/');
   var pedido = /^[0-9a-f-]{36}$/i.test(CFG.pedidoOficina || '') ? baseApp + 'pedido/?o=' + CFG.pedidoOficina : '';
   function agendar(servico) { return pedido || zap('Olá! Vim pelo site e quero agendar' + (servico ? ': ' + servico : ' um serviço') + '.'); }
 
