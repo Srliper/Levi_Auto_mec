@@ -2,7 +2,7 @@
 
 | Endereço   | O que é |
 |------------|---------|
-| `/`        | Site da oficina (São Miguel Arcanjo-SP): intro com o motor se montando no scroll, serviços, rastreamento do carro, avaliações e agendamento. |
+| `/`        | Site da oficina (São Miguel Arcanjo-SP): topo com celular 3D mostrando o app, intro com o motor se montando no scroll, serviços, rastreamento do carro, avaliações e agendamento. |
 | `/app/`    | App da oficina (orçamentos, ordens de serviço, agenda, clientes, lembretes, gestão). Começa **vazio**, já com nome, telefone, endereço, logo e tabela de preços da Levi. |
 | `/teste/`  | **Versão de teste separada**: o mesmo app, com clientes e serviços de exemplo. Os dados ficam só no aparelho e nada vai para a nuvem. Boa para mostrar ao Levi. |
 
@@ -21,9 +21,9 @@ Tecnologia: **Next.js 16 (App Router, exportação estática) + React 19 + TypeS
 GSAP ScrollTrigger + react-hook-form/zod + ícones Lucide**. Fontes servidas pelo próprio site (Saira Condensed, Inter, Orbitron).
 
 - `src/data/site.ts`: textos, telefone, endereço, horário, preços, serviços, dicas, depoimentos, redes e mapa. **Para mudar conteúdo, edite só este arquivo.**
-- `src/components/`: uma seção por arquivo (`Hero`, `MotorScroll`, `Servicos`, `Rastreamento`, `Sobre`, `Agendamento`, `Rodape`, `Cabecalho`).
+- `src/components/`: uma seção por arquivo (`Hero`, `MotorScroll`, `Servicos`, `ProvaSocial`, `Rastreamento`, `Sobre`, `Agendamento`, `Rodape`, `Cabecalho`).
 - `src/lib/`: rastreamento (`rastreio.ts`), pedido para o app (`pedido.ts`), configuração (`config.ts`) e utilidades.
-- `src/app/globals.css`: cores, fontes e componentes do tema (laranja `#ff7a1a`, ciano `#22e4ff`, fundo `#07090d`).
+- `src/app/globals.css`: cores, fontes e componentes do tema (laranja neon `#ff6b00`, ciano `#22e4ff`, fundo `#07090d`).
 - `public/`: app, teste, `config.js` (compartilhado com o app) e imagens.
 
 Destaques:

@@ -17,7 +17,7 @@ export default function Rodape() {
     <footer id="contato" className="relative border-t border-linha bg-grafite-2 px-4 pt-16 pb-28">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-ambar to-transparent opacity-70" />
       {/* Faixa de chamada, como o "We keep you moving" do modelo */}
-      <div className="mx-auto mb-14 flex max-w-[1200px] flex-wrap items-center justify-between gap-6 rounded-3xl bg-[radial-gradient(70%_120%_at_100%_50%,rgb(255_122_26/.25),transparent_60%),linear-gradient(120deg,#12151b,#0c0f14)] p-7 ring-1 ring-linha ring-inset md:p-10">
+      <div className="mx-auto mb-14 flex max-w-[1200px] flex-wrap items-center justify-between gap-6 rounded-3xl bg-[radial-gradient(70%_120%_at_100%_50%,rgb(255_107_0/.25),transparent_60%),linear-gradient(120deg,#12151b,#0c0f14)] p-7 ring-1 ring-linha ring-inset md:p-10">
         <p className="font-titulo text-[clamp(1.8rem,5vw,3.2rem)] leading-none font-extrabold uppercase italic">
           A gente mantém <span className="text-ambar">você rodando.</span>
         </p>

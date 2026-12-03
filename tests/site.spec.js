@@ -9,7 +9,7 @@ test('abre sem erros, com dados da Levi e menu acessível', async ({ page }) => 
   const erros = [];
   page.on('pageerror', e => erros.push(e.message));
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('Seu carro em boas mãos');
+  await expect(page.locator('h1')).toContainText('Cuide do seu carro com quem entende');
   await expect(page.locator('#gradeServicos .servico')).toHaveCount(6);
   await expect(page.locator('#numNota')).toHaveText('4,9');
   const menu = page.locator('#abrirMenu');

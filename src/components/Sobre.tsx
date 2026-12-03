@@ -24,11 +24,11 @@ function Relogio() {
     <div className="flex items-center gap-4">
       <svg viewBox="0 0 100 100" className="size-[84px] shrink-0" aria-hidden="true">
         <circle cx="50" cy="50" r="46" fill="#141414" stroke="rgb(255 255 255 / .16)" strokeWidth="2" />
-        <path d="M50 8v8M50 84v8M8 50h8M84 50h8" stroke="#ff7a1a" strokeWidth="3" strokeLinecap="round" />
+        <path d="M50 8v8M50 84v8M8 50h8M84 50h8" stroke="#ff6b00" strokeWidth="3" strokeLinecap="round" />
         <line x1="50" y1="50" x2="50" y2="28" stroke="#fff" strokeWidth="4" strokeLinecap="round" transform={`rotate(${(h % 12) * 30 + m * 0.5} 50 50)`} />
         <line x1="50" y1="50" x2="50" y2="18" stroke="#b0b0b0" strokeWidth="3" strokeLinecap="round" transform={`rotate(${m * 6 + s * 0.1} 50 50)`} />
-        <line className="relogio-s" x1="50" y1="56" x2="50" y2="14" stroke="#ff7a1a" strokeWidth="1.5" strokeLinecap="round" transform={`rotate(${s * 6} 50 50)`} />
-        <circle cx="50" cy="50" r="3.5" fill="#ff7a1a" />
+        <line className="relogio-s" x1="50" y1="56" x2="50" y2="14" stroke="#ff6b00" strokeWidth="1.5" strokeLinecap="round" transform={`rotate(${s * 6} 50 50)`} />
+        <circle cx="50" cy="50" r="3.5" fill="#ff6b00" />
       </svg>
       <div>
         <p className="font-bold text-ambar" suppressHydrationWarning>
@@ -63,7 +63,6 @@ const titulo = 'mb-4 text-lg font-bold';
 const painel = 'h-full rounded-3xl bg-grafite p-6 ring-1 ring-linha ring-inset';
 
 export default function Sobre() {
-  const dep = SITE.depoimentos.slice(0, 3);
   return (
     <section id="sobre" aria-labelledby="sobreTitulo" className="px-4 py-24 md:py-32">
       <div className="mx-auto max-w-[1200px]">
@@ -86,8 +85,13 @@ export default function Sobre() {
           </Revelar>
           <Revelar atraso={0.1} className="max-lg:mt-6">
             <p className="sobretitulo">Quem somos</p>
-            <h2 id="sobreTitulo" className="mt-3 text-[clamp(1.8rem,5vw,3rem)] font-bold">Oficina de bairro, com padrão de concessionária</h2>
-            <p className="mt-4 text-texto-2 md:text-lg">Na Vila Rica, em São Miguel Arcanjo, {SITE.curto} cuida do seu carro com o atendimento de sempre: olho no olho, explicação clara e preço justo. E com a tecnologia que facilita a sua vida.</p>
+            <h2 id="sobreTitulo" className="traco mt-3 text-[clamp(2rem,5.5vw,3.4rem)]">A oficina da <span className="text-ambar">Vila Rica</span></h2>
+            <a href={SITE.google.rota} target="_blank" rel="noopener"
+              className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 no-underline backdrop-blur-md transition-colors hover:border-ciano/60">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ciano/15 text-ciano ring-1 ring-ciano/40 ring-inset"><MapPin className="size-5" aria-hidden="true" /></span>
+              <span className="text-sm leading-snug"><b className="block text-white">{SITE.endereco}</b><span className="text-texto-2">Perto de você: toque para traçar a rota</span></span>
+            </a>
+            <p className="mt-4 text-texto-2 md:text-lg">Oficina de bairro com padrão de concessionária. Na Vila Rica, em São Miguel Arcanjo, {SITE.curto} cuida do seu carro com o atendimento de sempre: olho no olho, explicação clara e preço justo. E com a tecnologia que facilita a sua vida.</p>
             <ul className="mt-6 grid gap-3">
               {CHECKS.map((c, i) => (
                 <motion.li key={c} className="flex items-start gap-3" initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }}
@@ -100,23 +104,6 @@ export default function Sobre() {
             <a className="btn btn-ghost mt-8" href={SITE.google.ficha} target="_blank" rel="noopener">Ver avaliações no Google <ArrowRight aria-hidden="true" /></a>
           </Revelar>
         </div>
-
-        {dep.length > 0 && (
-          <div className="mt-16 grid gap-4 md:grid-cols-3">
-            {dep.map((d, i) => {
-              const n = Math.max(1, Math.min(5, Math.round(d.estrelas || 5)));
-              return (
-                <Revelar key={d.nome + i} atraso={i * 0.08}>
-                  <figure className={painel}>
-                    <span className="flex text-ambar" role="img" aria-label={`${n} de 5 estrelas`}>{Array.from({ length: n }, (_, k) => <Star key={k} className="size-4 fill-current" aria-hidden="true" />)}</span>
-                    <blockquote className="my-3 text-texto-2">“{d.texto}”</blockquote>
-                    <figcaption className="font-bold">{d.nome}{d.cidade && <span className="block text-sm font-normal text-texto-3">{d.cidade}</span>}</figcaption>
-                  </figure>
-                </Revelar>
-              );
-            })}
-          </div>
-        )}
 
         <div className="mt-20 grid gap-4 lg:grid-cols-3">
           <Revelar>

@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import Servicos from '@/components/Servicos';
 import MotorScroll from '@/components/MotorScroll';
 import Rastreamento from '@/components/Rastreamento';
+import ProvaSocial from '@/components/ProvaSocial';
 import Sobre from '@/components/Sobre';
 import Agendamento from '@/components/Agendamento';
 import Rodape from '@/components/Rodape';
@@ -19,6 +20,7 @@ export default function Inicio() {
         <Hero />
         <MotorScroll />
         <Servicos />
+        <ProvaSocial />
         <Rastreamento />
         <Sobre />
         <Agendamento />

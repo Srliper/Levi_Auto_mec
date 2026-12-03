@@ -7,14 +7,14 @@ export default function MotorSvg({ oculto }: { oculto?: boolean }) {
               <defs>
                 <linearGradient id="mMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5d636b"/><stop offset=".55" stopColor="#3a3e44"/><stop offset="1" stopColor="#24272b"/></linearGradient>
                 <linearGradient id="mMetalClaro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c9ced5"/><stop offset=".5" stopColor="#8e949c"/><stop offset="1" stopColor="#5b6067"/></linearGradient>
-                <linearGradient id="mAmbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffae5c"/><stop offset=".5" stopColor="#ff7a1a"/><stop offset="1" stopColor="#c96d12"/></linearGradient>
-                <radialGradient id="mChao" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#ff7a1a" stopOpacity=".45"/><stop offset="1" stopColor="#ff7a1a" stopOpacity="0"/></radialGradient>
+                <linearGradient id="mAmbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffae5c"/><stop offset=".5" stopColor="#ff6b00"/><stop offset="1" stopColor="#c96d12"/></linearGradient>
+                <radialGradient id="mChao" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#ff6b00" stopOpacity=".45"/><stop offset="1" stopColor="#ff6b00" stopOpacity="0"/></radialGradient>
                 <filter id="mBrilho" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
                 <pattern id="mAletas" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8" stroke="#000" strokeOpacity=".25" strokeWidth="2"/></pattern>
               </defs>
   
               <ellipse className="m-chao" cx="400" cy="526" rx="330" ry="26" fill="url(#mChao)"/>
-              <path className="m-aura" d="M210 150H590V506H210Z" fill="#ff7a1a" opacity="0" filter="url(#mBrilho)"/>
+              <path className="m-aura" d="M210 150H590V506H210Z" fill="#ff6b00" opacity="0" filter="url(#mBrilho)"/>
   
               {/* 1. Bloco */}
               <g id="p-bloco" className="m-peca">
@@ -76,7 +76,7 @@ export default function MotorSvg({ oculto }: { oculto?: boolean }) {
               {/* 8. Correia dentada e polias */}
               <g id="p-correia" className="m-peca">
                 <path d="M120 205L130 418A30 30 0 0 0 190 418L208 312L200 205A40 40 0 0 0 120 205Z" fill="none" stroke="#151515" strokeWidth="9" strokeLinejoin="round"/>
-                <path d="M120 205L130 418A30 30 0 0 0 190 418L208 312L200 205A40 40 0 0 0 120 205Z" fill="none" stroke="#ff7a1a" strokeWidth="2" strokeDasharray="3 5" opacity=".8"/>
+                <path d="M120 205L130 418A30 30 0 0 0 190 418L208 312L200 205A40 40 0 0 0 120 205Z" fill="none" stroke="#ff6b00" strokeWidth="2" strokeDasharray="3 5" opacity=".8"/>
                 <g className="m-polia"><circle cx="160" cy="205" r="38" fill="url(#mMetalClaro)" stroke="#2a2d31" strokeWidth="2"/><circle cx="160" cy="205" r="30" fill="none" stroke="#2a2d31" strokeWidth="2" strokeDasharray="4 4"/><circle cx="160" cy="205" r="7" fill="#2a2d31"/></g>
                 <g className="m-polia"><circle cx="160" cy="418" r="28" fill="url(#mMetalClaro)" stroke="#2a2d31" strokeWidth="2"/><circle cx="160" cy="418" r="6" fill="#2a2d31"/></g>
                 <circle cx="204" cy="312" r="12" fill="#c9ced5" stroke="#2a2d31" strokeWidth="2"/>
@@ -88,10 +88,10 @@ export default function MotorSvg({ oculto }: { oculto?: boolean }) {
                 <path d="M262 160H538M258 176H542" stroke="#8a4c0c" strokeOpacity=".5" strokeWidth="2"/>
                 <text x="400" y="190" textAnchor="middle" fontFamily="Orbitron, Arial Black, sans-serif" fontWeight="900" fontSize="18" letterSpacing="6" fill="#2a1604">LEVI</text>
                 <g className="m-bobinas">
-                  <g><rect x="256" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff7a1a" strokeWidth="1.5"/><rect x="252" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
-                  <g><rect x="336" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff7a1a" strokeWidth="1.5"/><rect x="332" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
-                  <g><rect x="416" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff7a1a" strokeWidth="1.5"/><rect x="412" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
-                  <g><rect x="496" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff7a1a" strokeWidth="1.5"/><rect x="492" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
+                  <g><rect x="256" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff6b00" strokeWidth="1.5"/><rect x="252" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
+                  <g><rect x="336" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff6b00" strokeWidth="1.5"/><rect x="332" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
+                  <g><rect x="416" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff6b00" strokeWidth="1.5"/><rect x="412" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
+                  <g><rect x="496" y="104" width="18" height="44" rx="3" fill="#1d1f22" stroke="#ff6b00" strokeWidth="1.5"/><rect x="492" y="98" width="26" height="10" rx="2" fill="#2a2d31"/></g>
                 </g>
               </g>
   
@@ -100,8 +100,8 @@ export default function MotorSvg({ oculto }: { oculto?: boolean }) {
                 <g className="m-coletor">
                   <path d="M590 214C606 214 610 200 622 196M590 232C610 232 614 246 622 250M590 248C606 260 614 290 622 300" fill="none" stroke="url(#mMetalClaro)" strokeWidth="10" strokeLinecap="round"/>
                   <rect x="616" y="172" width="72" height="150" rx="20" fill="url(#mMetal)" stroke="#6b7078" strokeWidth="2"/>
-                  <circle cx="652" cy="344" r="22" fill="#1d1f22" stroke="#ff7a1a" strokeWidth="3"/>
-                  <path d="M652 326V362" stroke="#ff7a1a" strokeWidth="3"/>
+                  <circle cx="652" cy="344" r="22" fill="#1d1f22" stroke="#ff6b00" strokeWidth="3"/>
+                  <path d="M652 326V362" stroke="#ff6b00" strokeWidth="3"/>
                 </g>
                 <g className="m-alternador">
                   <circle cx="78" cy="322" r="32" fill="url(#mMetal)" stroke="#6b7078" strokeWidth="2"/>

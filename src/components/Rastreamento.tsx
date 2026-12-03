@@ -19,10 +19,10 @@ const DEMO: Array<Pick<Rastreio, 'status' | 'peca'>> = [
 function CarroMini() {
   return (
     <svg viewBox="0 0 64 32" className="h-6 w-12 drop-shadow-[0_0_10px_rgb(245_166_35/.6)]" aria-hidden="true">
-      <path d="M4 22v-5l6-7h22l9 7 15 2c3 .5 4 2 4 4v2H4z" fill="#ff7a1a" />
+      <path d="M4 22v-5l6-7h22l9 7 15 2c3 .5 4 2 4 4v2H4z" fill="#ff6b00" />
       <path d="M14 11h9v6H10zM26 11h5l7 6H26z" fill="#0a0a0a" opacity=".55" />
-      <circle cx="16" cy="24" r="5" fill="#0a0a0a" stroke="#ff7a1a" strokeWidth="2" />
-      <circle cx="48" cy="24" r="5" fill="#0a0a0a" stroke="#ff7a1a" strokeWidth="2" />
+      <circle cx="16" cy="24" r="5" fill="#0a0a0a" stroke="#ff6b00" strokeWidth="2" />
+      <circle cx="48" cy="24" r="5" fill="#0a0a0a" stroke="#ff6b00" strokeWidth="2" />
     </svg>
   );
 }

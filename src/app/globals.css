@@ -9,9 +9,9 @@
   --color-grafite: #12151b;
   --color-grafite-2: #0c0f14;
   --color-grafite-3: #1c212a;
-  --color-ambar: #ff7a1a;      /* laranja Levi (destaques) */
-  --color-laranja: #ff4d1a;
-  --color-ambar-claro: #ffae5c;
+  --color-ambar: #ff6b00;      /* laranja neon Levi (destaques) */
+  --color-laranja: #ff3d00;
+  --color-ambar-claro: #ffa04d;
   --color-ciano: #22e4ff;      /* neon secundário */
   --color-texto-2: #b0b0b0;   /* 9,5:1 sobre o preto (AA) */
   --color-texto-3: #8f8f8f;   /* 6,3:1 sobre o preto (AA) */
@@ -28,7 +28,7 @@
   --breakpoint-xs: 30rem;      /* 480px */
 
   --ease-suave: cubic-bezier(.22, 1, .36, 1);
-  --shadow-ambar: 0 0 0 1px rgb(255 122 26 / .45), 0 18px 50px rgb(255 122 26 / .2);
+  --shadow-ambar: 0 0 0 1px rgb(255 107 0 / .45), 0 18px 50px rgb(255 107 0 / .2);
   --shadow-funda: 0 24px 60px rgb(0 0 0 / .45);
 
   --animate-girar: girar 14s linear infinite;
@@ -90,7 +90,7 @@
     transition: border-color .2s, box-shadow .2s;
   }
   .campo-input:hover { border-color: rgb(255 255 255 / .28); }
-  .campo-input:focus { @apply border-ambar outline-none; box-shadow: 0 0 0 4px rgb(255 122 26 / .18); }
+  .campo-input:focus { @apply border-ambar outline-none; box-shadow: 0 0 0 4px rgb(255 107 0 / .18); }
   .campo-input[aria-invalid="true"] { @apply border-perigo; }
   .campo-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgb(255 107 94 / .2); }
   select.campo-input {
@@ -118,7 +118,7 @@
 /* ---------- Cards com luz que segue o mouse ---------- */
 .spot::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgb(255 122 26 / .18), transparent 45%);
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgb(255 107 0 / .18), transparent 45%);
 }
 .spot:hover::before { opacity: 1; }
 
@@ -163,3 +163,30 @@
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .hero-scan { display: none; }
 }
+
+/* ---------- Fundo profundo animado (hero) ---------- */
+.fundo-vivo {
+  background:
+    radial-gradient(40% 50% at var(--g1x, 75%) var(--g1y, 30%), rgb(255 107 0 / .28), transparent 70%),
+    radial-gradient(35% 45% at var(--g2x, 15%) var(--g2y, 85%), rgb(34 228 255 / .16), transparent 70%),
+    radial-gradient(120% 90% at 50% 0%, #10141b, #07090d 60%);
+  animation: fundo-vivo 18s ease-in-out infinite alternate;
+}
+@property --g1x { syntax: "<percentage>"; inherits: false; initial-value: 75%; }
+@property --g1y { syntax: "<percentage>"; inherits: false; initial-value: 30%; }
+@property --g2x { syntax: "<percentage>"; inherits: false; initial-value: 15%; }
+@property --g2y { syntax: "<percentage>"; inherits: false; initial-value: 85%; }
+@keyframes fundo-vivo {
+  50% { --g1x: 60%; --g1y: 45%; --g2x: 30%; --g2y: 70%; }
+  100% { --g1x: 85%; --g1y: 20%; --g2x: 8%; --g2y: 95%; }
+}
+.particula { position: absolute; border-radius: 9999px; animation: particula var(--d, 14s) linear var(--a, 0s) infinite; opacity: 0; }
+@keyframes particula { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: var(--o, .6); } 85% { opacity: var(--o, .6); } 100% { transform: translateY(-60vh); opacity: 0; } }
+/* Brilho que passa na tela do celular */
+.reflexo { background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .10) 45%, transparent 55%); background-size: 250% 100%; animation: reflexo 6s ease-in-out infinite; }
+@keyframes reflexo { 0%, 60% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+
+/* Botão principal com brilho neon pulsando; ao apertar, "afunda" */
+.brilho-neon { animation: brilho-neon 2.8s ease-in-out infinite; }
+@keyframes brilho-neon { 0%, 100% { box-shadow: 0 10px 30px rgb(255 107 0 / .35); } 50% { box-shadow: 0 10px 44px rgb(255 107 0 / .65), 0 0 0 6px rgb(255 107 0 / .12); } }
+.btn:active { box-shadow: inset 0 3px 8px rgb(0 0 0 / .35) !important; }
