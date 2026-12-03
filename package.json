@@ -1,11 +1,36 @@
 {
   "name": "levi-oficina",
   "private": true,
-  "description": "Testes automáticos do app da Levi (o app em si não precisa de build).",
+  "description": "Site da Auto Mecânica Levi (Next.js) + app da oficina e versão de teste (estáticos em public/).",
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "python3 -m http.server 3000 -d out",
+    "typecheck": "tsc --noEmit",
     "test": "playwright test"
   },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/orbitron": "5.3.0",
+    "@fontsource/saira-condensed": "5.3.0",
+    "@gsap/react": "2.1.2",
+    "@hookform/resolvers": "7.0.7",
+    "gsap": "3.15.1",
+    "lucide-react": "1.75.0",
+    "motion": "14.14.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.92.0",
+    "zod": "4.6.7"
+  },
   "devDependencies": {
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
   }
 }

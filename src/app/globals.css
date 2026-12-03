@@ -1,0 +1,165 @@
+/* =====================================================================
+   Auto Mecânica Levi · estilos globais (Tailwind CSS v4)
+   Tokens do design em @theme; componentes reutilizáveis em @layer components.
+   ===================================================================== */
+@import "tailwindcss";
+
+@theme {
+  --color-preto: #07090d;
+  --color-grafite: #12151b;
+  --color-grafite-2: #0c0f14;
+  --color-grafite-3: #1c212a;
+  --color-ambar: #ff7a1a;      /* laranja Levi (destaques) */
+  --color-laranja: #ff4d1a;
+  --color-ambar-claro: #ffae5c;
+  --color-ciano: #22e4ff;      /* neon secundário */
+  --color-texto-2: #b0b0b0;   /* 9,5:1 sobre o preto (AA) */
+  --color-texto-3: #8f8f8f;   /* 6,3:1 sobre o preto (AA) */
+  --color-verde: #3ddc84;
+  --color-zap: #25d366;
+  --color-perigo: #ff6b5e;
+  --color-linha: rgb(255 255 255 / .09);
+  --color-linha-forte: rgb(255 255 255 / .16);
+
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titulo: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;  /* títulos grandes, condensados */
+  --font-num: "Orbitron", "Arial Black", system-ui, sans-serif;           /* números, códigos e a marca */
+
+  --breakpoint-xs: 30rem;      /* 480px */
+
+  --ease-suave: cubic-bezier(.22, 1, .36, 1);
+  --shadow-ambar: 0 0 0 1px rgb(255 122 26 / .45), 0 18px 50px rgb(255 122 26 / .2);
+  --shadow-funda: 0 24px 60px rgb(0 0 0 / .45);
+
+  --animate-girar: girar 14s linear infinite;
+  --animate-girar-rapido: girar 2.4s linear infinite;
+  --animate-brilhar: brilhar 1.3s linear infinite;
+  --animate-quicar: quicar 1.6s var(--ease-suave) infinite;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body { @apply bg-preto font-sans text-white antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4 { @apply font-titulo; line-height: 1.02; text-wrap: balance; }
+  h1, h2 { @apply font-extrabold uppercase italic; letter-spacing: -.005em; }
+  h3 { @apply font-bold uppercase; letter-spacing: .02em; }
+  :focus-visible { outline: 3px solid var(--color-ambar); outline-offset: 3px; border-radius: 6px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 1px; }
+  ::selection { background: var(--color-ambar); color: var(--color-preto); }
+}
+
+/* ---------- Componentes ---------- */
+@layer components {
+  .sobretitulo {
+    @apply inline-flex items-center gap-2.5 text-[.78rem] font-bold uppercase tracking-[.18em] text-ambar;
+  }
+  .sobretitulo::before { content: ""; @apply h-0.5 w-6 rounded-full bg-linear-to-r from-ambar to-ciano; }
+  /* traço laranja embaixo dos títulos de seção, como no modelo */
+  .traco::after { content: ""; @apply mt-4 block h-1 w-14 -skew-x-12 rounded-sm bg-linear-to-r from-laranja to-ambar; }
+  .texto-ambar { @apply pr-[.14em] -mr-[.14em] bg-linear-to-r from-ambar-claro via-ambar to-laranja bg-clip-text text-transparent; }
+
+  /* Botões com micro-interação: pressionar e faixa de brilho no hover */
+  .btn {
+    @apply relative isolate inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 font-bold whitespace-nowrap no-underline;
+    transition: transform .25s var(--ease-suave), box-shadow .3s var(--ease-suave), color .25s, background-color .25s;
+  }
+  .btn svg { @apply size-5 shrink-0; transition: transform .3s var(--ease-suave); }
+  .btn:hover svg:last-child { transform: translateX(3px); }
+  .btn:active { transform: scale(.96); }
+  .btn::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-120%);
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .35) 50%, transparent 70%);
+    transition: transform .7s var(--ease-suave);
+  }
+  .btn:hover::after { transform: translateX(120%); }
+  .btn-primario { @apply rounded-xl uppercase tracking-wide bg-linear-135 from-ambar via-ambar to-laranja text-white shadow-[0_10px_30px_rgb(245_166_35/.28)] hover:shadow-[0_14px_40px_rgb(245_166_35/.45),0_0_0_4px_rgb(245_166_35/.15)]; }
+  .btn-ghost { @apply rounded-xl uppercase tracking-wide bg-white/5 text-white ring-[1.5px] ring-linha-forte ring-inset backdrop-blur-md hover:text-ambar-claro hover:ring-ambar; }
+  .btn-zap { @apply bg-zap text-[#062b14] hover:shadow-[0_12px_30px_rgb(37_211_102/.35)]; }
+  .btn-lg { @apply min-h-14 px-7 text-[1.04rem]; }
+  .btn-sm { @apply min-h-11 px-[18px] text-[.92rem]; }
+
+  .link-seta { @apply inline-flex min-h-11 cursor-pointer items-center gap-2 font-bold text-ambar no-underline; }
+  .link-seta svg { @apply size-[18px]; transition: transform .3s var(--ease-suave); }
+  .link-seta:hover svg { transform: translateX(5px); }
+
+  .vidro { @apply bg-grafite/60 ring-1 ring-linha ring-inset backdrop-blur-md; }
+
+  .campo-input {
+    @apply min-h-[50px] w-full rounded-xl border-[1.5px] border-linha-forte bg-black/35 px-3.5 py-3 text-white placeholder:text-[#7c7c7c];
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .campo-input:hover { border-color: rgb(255 255 255 / .28); }
+  .campo-input:focus { @apply border-ambar outline-none; box-shadow: 0 0 0 4px rgb(255 122 26 / .18); }
+  .campo-input[aria-invalid="true"] { @apply border-perigo; }
+  .campo-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgb(255 107 94 / .2); }
+  select.campo-input {
+    appearance: none; padding-right: 40px; background-repeat: no-repeat; background-size: 6px 6px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ambar) 50%), linear-gradient(135deg, var(--color-ambar) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  }
+  select.campo-input option { background: var(--color-grafite); }
+  input[type="date"].campo-input { color-scheme: dark; }
+
+  .placa { @apply inline-flex min-w-[110px] flex-col overflow-hidden rounded-md bg-white text-center text-[#111] shadow-[0_0_0_2px_#111,0_0_0_3px_#555]; }
+  .placa i { @apply bg-[#1c4fa6] text-[.55rem] leading-relaxed font-bold tracking-[.25em] text-white not-italic; }
+  .placa b { @apply px-2 font-mono text-lg leading-snug tracking-widest; }
+}
+
+/* ---------- Hero: carro em linhas ---------- */
+.hero-grade {
+  background-image: linear-gradient(var(--color-linha) 1px, transparent 1px), linear-gradient(90deg, var(--color-linha) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(70% 60% at 65% 45%, #000 20%, transparent 75%);
+}
+.hero-scan { animation: scan 4.5s ease-in-out 1.6s infinite; opacity: 0; }
+.roda-gira { transform-box: fill-box; transform-origin: center; animation: girar 6s linear infinite; }
+
+/* ---------- Cards com luz que segue o mouse ---------- */
+.spot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgb(255 122 26 / .18), transparent 45%);
+}
+.spot:hover::before { opacity: 1; }
+
+/* ---------- Motor no scroll ---------- */
+.motor { min-height: 300vh; background: radial-gradient(100% 60% at 70% 50%, #191207, var(--color-preto) 60%); }
+.motor__palco { position: sticky; top: 0; height: 100svh; }
+.motor__etapas { position: relative; min-height: 3.4em; }
+.motor__etapas li { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s var(--ease-suave); }
+.motor__etapas li.ativa { opacity: 1; transform: none; }
+@media (min-width: 1024px) { .motor__etapas { min-height: 5.2em; } }
+.m-peca { transform-box: view-box; }
+.motor.montado .pistao { animation: pistao .5s ease-in-out infinite alternate; }
+.motor.montado .pistao:nth-child(2), .motor.montado .pistao:nth-child(3) { animation-delay: -.5s; }
+.motor.montado .m-polia { transform-box: fill-box; transform-origin: center; animation: girar 1.6s linear infinite; }
+.motor.montado .m-aura { animation: aura 2.4s ease-in-out infinite; }
+.motor__pronto { opacity: 0; transform: translate(-50%, 10px); transition: opacity .5s, transform .5s var(--ease-suave); }
+.motor.montado .motor__pronto { opacity: 1; transform: translate(-50%, 0); }
+/* Versão estática (movimento reduzido): seção normal, motor montado e todas as etapas em lista */
+.motor.estatico { min-height: 0; }
+.motor.estatico .motor__palco { position: relative; height: auto; padding-top: 88px; padding-bottom: 88px; }
+.motor.estatico .motor__etapas { min-height: 0; display: grid; gap: 12px; }
+.motor.estatico .motor__etapas li { position: static; opacity: 1; transform: none; }
+.motor.estatico .motor__contagem, .motor.estatico .motor__barra { display: none; }
+.motor.estatico .motor__visual { min-height: 300px; }
+
+/* ---------- Relógio ---------- */
+.relogio-s { transition: transform .25s cubic-bezier(.4, 2.3, .5, 1); }
+
+/* ---------- Animações ---------- */
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes scan { 0% { transform: translateX(0); opacity: 0; } 10%, 90% { opacity: 1; } 100% { transform: translateX(820px); opacity: 0; } }
+@keyframes brilhar { to { background-position: -200% 0; } }
+@keyframes quicar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pistao { from { transform: translateY(0); } to { transform: translateY(18px); } }
+@keyframes aura { 0%, 100% { opacity: .05; } 50% { opacity: .16; } }
+@keyframes pulso-zap { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / .55); } 70% { box-shadow: 0 0 0 18px rgb(37 211 102 / 0); } 100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); } }
+@keyframes rolar { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .hero-scan { display: none; }
+}

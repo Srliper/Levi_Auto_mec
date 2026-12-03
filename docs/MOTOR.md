@@ -1,28 +1,64 @@
-# Animação do motor (seção "Tecnologia" do site)
+# Intro do motor se montando no scroll (Google Flow → site)
 
-Hoje o motor é **desenhado em código** (SVG dentro do `index.html`) e se monta peça por peça conforme a rolagem,
-com GSAP + ScrollTrigger (`vendor/`). Não precisa de nenhuma imagem.
+Hoje o site monta um motor **desenhado em código** (10 peças, GSAP ScrollTrigger). Para trocar por um motor
+**realista**, gere um vídeo no Google Flow, transforme em quadros e o site passa a "rodar o vídeo com o dedo":
+rolou para baixo, o motor se monta; rolou para cima, ele se desmonta.
 
-Se quiser trocar por uma sequência de fotos realistas (estilo vídeo da Apple):
+## 1. Gerar as duas imagens-chave (Flow → criar imagem)
 
-1. Gere 30 imagens com os prompts abaixo, no mesmo tamanho (ex.: 1600 x 1000), fundo preto.
-2. Converta para `.webp` e salve como `img/motor/motor-001.webp` … `img/motor/motor-030.webp`.
-3. Em `dados.js`, mude `motor: { frames: 0, ... }` para `frames: 30`.
+Gere primeiro o **começo** (peças soltas) e depois o **fim** (motor montado), com o mesmo enquadramento.
+Use as duas no passo 2 como "primeiro quadro" e "último quadro". Isso deixa o vídeo estável.
 
-O site passa a desenhar as fotos num `<canvas>` sincronizado com a rolagem. Com "reduzir movimento" ligado no
-celular, ou se o GSAP não carregar, aparece o motor montado, sem animação.
+**Imagem A · peças soltas (primeiro quadro)**
 
-## Prompts (Midjourney / DALL-E 3)
+```text
+Exploded-view technical render of a modern 4-cylinder car engine, every part floating apart in mid-air along a vertical axis and perfectly aligned: engine block in the center, crankshaft below, four pistons with connecting rods above the cylinders, oil pan at the bottom, head gasket, cylinder head, camshaft, timing belt with pulleys on the left side, ignition coils and an orange valve cover with the word "LEVI" on top. Brushed steel and dark graphite metal, a few glowing orange accents, thin electric cyan rim light. Pure near-black studio background (#07090d), no floor, no text other than LEVI, no logos. Centered composition, front three-quarter view slightly from above, camera locked, cinematic lighting, shallow depth of field, ultra detailed, Unreal Engine 5 style render, 16:9.
+```
 
-Use sempre o mesmo início para manter a consistência. No Midjourney, acrescente `--ar 16:10 --style raw --seed 4242`
-em todos; no DALL-E, peça "mesmo enquadramento e iluminação da imagem anterior".
+**Imagem B · motor montado (último quadro)**
 
-**Base comum:** `studio product photography of a modern inline 4-cylinder car engine, three-quarter front view, pure black background, dramatic rim lighting in warm amber (#f5a623), soft reflections on the floor, ultra detailed metal textures, centered, same camera angle and lens (85mm) in every frame, photorealistic, 8k`
+```text
+The same modern 4-cylinder car engine fully assembled, identical camera angle, framing, scale and lighting as the exploded view: every part locked in place, orange valve cover with "LEVI" on top, timing belt and pulleys on the left, alternator and oil filter mounted. Brushed steel and dark graphite metal, glowing orange accents, thin electric cyan rim light, subtle orange glow on the ground beneath. Pure near-black studio background (#07090d), centered, camera locked, cinematic lighting, ultra detailed, Unreal Engine 5 style render, 16:9.
+```
 
-1. **Quadros 1 a 6, vista explodida:** `[base], fully exploded view, all engine parts floating apart in the air, engine block alone in the center, crankshaft, pistons, cylinder head, valve cover, timing belt and pulleys suspended around it with wide spacing, frame {N} of 30, parts slowly getting closer`
-2. **Quadros 7 a 12, parte de baixo:** `[base], exploded view in progress, crankshaft and oil pan already mounted to the engine block, four pistons with connecting rods descending into the cylinders, cylinder head and valve cover still floating above, frame {N} of 30`
-3. **Quadros 13 a 18, cabeçote:** `[base], head gasket and cylinder head being lowered onto the block, camshaft hovering just above the head, timing belt and pulleys floating on the left side, frame {N} of 30`
-4. **Quadros 19 a 24, distribuição e ignição:** `[base], camshaft installed, timing belt wrapping the pulleys, amber valve cover with the word "LEVI" being lowered into place, four ignition coils floating above, frame {N} of 30`
-5. **Quadros 25 a 30, motor pronto:** `[base], fully assembled engine, intake manifold, alternator and amber oil filter in place, subtle warm glow under the engine, hero shot, frame {N} of 30, final frame perfectly clean and symmetrical`
+## 2. Gerar o vídeo (Flow → "Frames to Video", modelo Veo)
 
-Troque `{N}` pelo número do quadro. Confira as imagens em sequência e descarte as que mudarem de ângulo.
+Coloque a **Imagem A** como primeiro quadro e a **Imagem B** como último quadro, duração de 8 segundos:
+
+```text
+Cinematic product animation: the floating engine parts assemble themselves into a complete engine in a precise mechanical sequence. First the crankshaft slides into the block, then the four pistons drop into the cylinders one after another, the oil pan rises from below, the head gasket and the cylinder head lower onto the block, the camshaft slides in from the right, the timing belt wraps around the pulleys on the left, the ignition coils and the orange "LEVI" valve cover snap on top, and finally the alternator and oil filter lock into place. Each part moves smoothly with a small mechanical click and a brief orange spark of light at the contact point. LOCKED-OFF STATIC CAMERA: no camera movement, no zoom, no cuts, no rotation of the whole engine. Constant near-black background (#07090d), consistent lighting, orange and electric cyan accents, no text, no people, no hands, no tools. Smooth, even pacing from the first frame to the last frame.
+```
+
+Dicas para dar certo:
+
+- **Câmera parada é o mais importante.** Se o vídeo girar ou der zoom, o scroll fica estranho. Gere de novo até sair parado.
+- Gere 2 ou 3 versões e escolha a mais "limpa" (sem peças deformando ou sumindo).
+- Fundo quase preto (#07090d) faz o vídeo se misturar ao site sem borda.
+- Se quiser vertical para celular, gere outra versão em 9:16 (opcional; o site já ajusta o 16:9 no celular).
+
+Baixe o vídeo em MP4 (a maior qualidade disponível).
+
+## 3. Transformar o vídeo em quadros
+
+Mais fácil: **mande o MP4 para o desenvolvedor** que ele coloca no site.
+
+Ou, com o [ffmpeg](https://ffmpeg.org) instalado, na pasta do projeto:
+
+```bash
+bash scripts/quadros.sh caminho/do/motor.mp4
+```
+
+O script cria `public/img/motor/motor-001.webp`, `motor-002.webp`… (cerca de 120 quadros, 1280 px, ~3 a 6 MB no total)
+e mostra quantos quadros saíram.
+
+## 4. Ligar no site
+
+Em `src/data/site.ts`, troque `frames: 0` pelo número de quadros que o script mostrou:
+
+```ts
+motor: { frames: 120, pasta: '/img/motor/', prefixo: 'motor-', extensao: '.webp' },
+```
+
+Pronto: o site desenha os quadros num `<canvas>` conforme a rolagem, e as 10 etapas do texto acompanham.
+Com "reduzir movimento" ligado no celular, aparece o motor montado, sem animação. Para voltar ao motor desenhado,
+use `frames: 0`.
