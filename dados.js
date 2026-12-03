@@ -37,6 +37,21 @@ window.SITE = {
     { id: 'revisao',     nome: 'Revisão Completa',              texto: 'Revisão preventiva com lista do que foi conferido e trocado.',          icone: 'revisao',     preco: '', destaque: true }
   ],
 
+  // Dicas mostradas no site (texto livre, mude quando quiser).
+  dicas: [
+    { titulo: 'Luz da injeção acendeu. E agora?', resumo: 'Nem sempre é grave, mas não dá para ignorar.',
+      texto: 'Se a luz acender e o carro andar normal, dá para vir até a oficina com calma. Se a luz piscar ou o carro falhar, evite rodar: pode danificar o catalisador. Com o scanner, a gente lê o código do defeito e explica o que precisa ser feito antes de trocar qualquer peça.' },
+    { titulo: 'De quanto em quanto tempo trocar o óleo?', resumo: 'Vale o que vier primeiro: quilometragem ou tempo.',
+      texto: 'Siga o manual do seu carro. Em geral, óleo sintético a cada 10 mil km e semissintético ou mineral a cada 5 mil km, ou a cada 6 meses se você roda pouco. Troque o filtro junto. Carro que anda muito em trecho curto, na terra ou no trânsito pede troca mais cedo.' }
+  ],
+
+  // Mapa: coordenadas da oficina (do link do Google Maps acima).
+  local: { lat: -23.8853969, lng: -47.9892654 },
+
+  // Animação do motor no site. Com frames: 0, o site monta um motor desenhado em código.
+  // Para usar fotos (sequência motor-001.webp até motor-030.webp em img/motor/), mude frames para 30.
+  motor: { frames: 0, pasta: 'img/motor/', prefixo: 'motor-', extensao: '.webp' },
+
   // Exemplo (apague as barras // para usar):
   // { nome: 'Maria S.', cidade: 'São Miguel Arcanjo', estrelas: 5, texto: 'Texto real do cliente.' },
   depoimentos: []

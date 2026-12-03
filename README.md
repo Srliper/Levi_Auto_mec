@@ -10,11 +10,25 @@ Tudo num site estático só (sem build). Para publicar: importe este repositóri
 
 O app é o mesmo da 1ª oficina (Vaz), com a marca da Levi. Usa a mesma nuvem: cada oficina só vê os próprios dados.
 
-## Site
+## Site (raiz)
 
-- `dados.js`: textos, telefone, endereço, horário, preços, depoimentos e redes sociais do site. **Edite só este arquivo.**
-- `img/`: logo e fotos. Troque `hero.jpg`, `banner.jpg` e `oficina.jpg` por fotos reais da oficina.
-- O botão "Sou da oficina: abrir o app" e o agendamento usam o app em `/app/`.
+Página única, HTML + CSS + JavaScript puros (sem build, abre até direto do arquivo):
+
+- `index.html`: estrutura (cabeçalho, hero, serviços, motor no scroll, rastreamento, sobre, dicas, horário, mapa, agendamento, rodapé)
+- `css/styles.css`: visual (tema escuro, âmbar/laranja, vidro, animações, responsivo, "reduzir movimento")
+- `js/app.js`: interações (menu, contadores, parallax, motor, rastreamento, validação do agendamento)
+- `vendor/`: GSAP 3.12.5 + ScrollTrigger (cópia local, licença gratuita padrão da GreenSock)
+- `dados.js`: textos, telefone, endereço, horário, preços, dicas, depoimentos, redes e mapa. **Para mudar conteúdo, edite só este arquivo.**
+- `img/`: logo e fotos (troque `oficina.jpg` por uma foto real da oficina).
+
+Destaques:
+
+- **Motor no scroll:** o motor se monta peça por peça conforme a rolagem (10 etapas). Para usar fotos no lugar do desenho, veja [docs/MOTOR.md](docs/MOTOR.md).
+- **Rastreamento real:** o cliente cola o link de acompanhamento que o app manda pelo WhatsApp e vê o carro andar pelas etapas (Recepção → Aprovado → Em manutenção → Pronto → Entregue). Atualiza sozinho a cada 30 s. Também abre direto por `/?t=CODIGO#rastrear`. O botão "Veja uma demonstração" simula o conserto.
+- **Agendamento:** validação em tempo real. Com `pedidoOficina` no `config.js`, o pedido cai direto no app; sem ele, sai pronto no WhatsApp.
+- **Acessibilidade:** HTML semântico, foco visível, navegação por teclado, ARIA no menu e no rastreamento (anúncios para leitor de tela), contraste AA e respeito ao "reduzir movimento".
+
+O "back-end" é a mesma nuvem do app (Supabase): o rastreamento usa a função `rastreio_ver` e o agendamento grava em `pedidos`. Não precisa de servidor Node.
 
 ## App (`app/`)
 
