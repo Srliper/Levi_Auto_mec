@@ -31,6 +31,11 @@ textarea{min-height:120px;resize:vertical}
 .btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;border:0;font:700 1.05rem var(--f-body);cursor:pointer;text-decoration:none;padding:0 18px}
 .btn.principal{background:var(--accent);color:var(--accent-ink)}
 .btn.zap{background:#1f9d55;color:#fff}
+.pixbox{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin:16px 0;padding:18px;border:2px solid var(--accent);border-radius:18px}
+.pixbox strong{font-size:1.2rem}.pixvalor{font-size:2rem}
+.pixqr{width:200px;max-width:100%;background:#fff;border-radius:12px;padding:6px}
+.pixqr svg{display:block;width:100%;height:auto}
+.pixbox .btn{width:100%}#pixOk{word-break:break-all}
 .btn:disabled{opacity:.6}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .msg{padding:12px 14px;border-radius:10px;border:1px solid var(--bad);background:var(--bad-bg)}
@@ -71,6 +76,14 @@ td{padding:8px 4px;border-bottom:1px dotted var(--line);vertical-align:top}
     <div class="meta" id="meta"></div>
     <div id="aviso"></div>
     <ol class="passos" id="passos"></ol>
+    <div id="pix" class="pixbox" hidden>
+      <strong>Pague com Pix</strong>
+      <b id="pixValor" class="pixvalor"></b>
+      <div id="pixQR" class="pixqr" aria-label="QR Code do Pix"></div>
+      <small>No celular: toque em copiar e cole no app do seu banco, em "Pix copia e cola". No computador: aponte a câmera do app do banco para o QR.</small>
+      <button type="button" class="btn principal" id="pixCopiar">Copiar código Pix</button>
+      <small id="pixOk" role="status"></small>
+    </div>
     <p class="rod" id="atual" style="margin:0;text-align:left"></p>
     <a class="btn zap" id="zap" target="_blank" rel="noopener">Falar com a oficina no WhatsApp</a>
     <a class="btn recusa" id="mapa" target="_blank" rel="noopener" hidden style="margin-top:10px">📍 Como chegar na oficina</a>
@@ -80,6 +93,7 @@ td{padding:8px 4px;border-bottom:1px dotted var(--line);vertical-align:top}
   <p class="rod"><a href="../privacidade/" style="color:inherit">Privacidade e termos de uso</a></p>
 </main>
 <script src="../../config.js"></script>
+<script src="../vendor/qrcode-generator-1.4.4.js" defer></script>
 <script>
 (() => {
   "use strict";
@@ -114,9 +128,20 @@ td{padding:8px 4px;border-bottom:1px dotted var(--line);vertical-align:top}
       $('zap').hidden = !soDig(reg.oficina_tel);
       if (/^https:\/\//.test(CFG.mapa || '')) { $('mapa').href = CFG.mapa; $('mapa').hidden = false; }
       if (/^https:\/\/(www\.)?instagram\.com\//.test(CFG.instagram || '')) { $('insta').href = CFG.instagram; $('insta').hidden = false; }
+      const px = d.status === 'pronto' && d.pix && /^000201/.test(d.pix.cc || '') ? d.pix : null;
+      $('pix').hidden = !px;
+      if (px && $('pix').dataset.cc !== px.cc) {
+        $('pix').dataset.cc = px.cc; $('pixValor').textContent = px.valor || ''; $('pixOk').textContent = '';
+        const qr = () => { if (!window.qrcode) return false; const q = qrcode(0, 'M'); q.addData(px.cc); q.make(); $('pixQR').innerHTML = q.createSvgTag({cellSize: 5, margin: 2, scalable: true}); return true; };
+        if (!qr()) addEventListener('load', qr, {once: true});
+      }
       $('info').hidden = false;
     } catch (e) { if ($('info').hidden) falha('Não foi possível abrir agora. Verifique a internet e tente de novo.'); }
   }
+  $('pixCopiar').addEventListener('click', () => {
+    const cc = $('pix').dataset.cc || '', ok = () => { $('pixOk').textContent = 'Código copiado! Agora cole no app do banco.'; };
+    try { navigator.clipboard.writeText(cc).then(ok, () => { $('pixOk').textContent = cc; }); } catch (_) { $('pixOk').textContent = cc; }
+  });
   carregar(); setInterval(() => { if (document.visibilityState === 'visible') carregar(); }, 60000);
 })();
 </script>

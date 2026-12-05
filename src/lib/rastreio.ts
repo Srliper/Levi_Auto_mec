@@ -17,6 +17,7 @@ export interface Rastreio {
   status: StatusOS;
   peca?: { desc: string; previsao?: string } | null;
   tel?: string;
+  pix?: { cc: string; valor?: string } | null;
   atualizado?: string;
   demo?: boolean;
 }
@@ -48,6 +49,7 @@ export async function buscarRastreio(token: string, sinal?: AbortSignal): Promis
   const status = (ETAPAS.some((e) => e.k === d.status) ? d.status : 'orcamento') as StatusOS;
   return {
     num: d.num, veiculo: d.veiculo, placa: d.placa, status, peca: d.peca ?? null, tel: reg.oficina_tel,
+    pix: status === 'pronto' && d.pix && /^000201/.test(d.pix.cc || '') ? d.pix : null,
     atualizado: new Date(reg.atualizado_em).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
   };
 }

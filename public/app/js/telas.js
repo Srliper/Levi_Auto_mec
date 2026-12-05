@@ -95,7 +95,7 @@ function textoZap(o){
   if(Number(o.desconto))s+=`\nDesconto: -${brl(o.desconto)}`;
   s+=`\n*Total: ${brl(totalOS(o))}*\n`;
   if(o.status==='orcamento')s+=`\nOrçamento válido por ${cf.validade} dias. Responda *SIM* para aprovar.`;
-  else if(o.status==='pronto'){const fa=saldoDe(o);s+=`\nSeu carro está pronto para retirar! 🚗${fa&&fa<totalOS(o)?`\nFalta pagar: ${brl(fa)}`:''}\nAtendemos ${(cf.horario||[])[new Date().getDay()]&&(cf.horario||[])[new Date().getDay()]!=='Fechado'?'hoje das '+cf.horario[new Date().getDay()].replace('–',' às '):'no horário da oficina'}.${mapaDe(cf)?`\n📍 Como chegar: ${mapaDe(cf)}`:''}`}
+  else if(o.status==='pronto'){const fa=saldoDe(o);s+=`\nSeu carro está pronto para retirar! 🚗${fa&&fa<totalOS(o)?`\nFalta pagar: ${brl(fa)}`:''}\nAtendemos ${(cf.horario||[])[new Date().getDay()]&&(cf.horario||[])[new Date().getDay()]!=='Fechado'?'hoje das '+cf.horario[new Date().getDay()].replace('–',' às '):'no horário da oficina'}.${mapaDe(cf)?`\n📍 Como chegar: ${mapaDe(cf)}`:''}${pixDaOS(o)?`\n\n*Pague com Pix* (${brl(pixDaOS(o).valor)}). Copie o código abaixo e cole no app do banco em "Pix copia e cola":\n${pixDaOS(o).cc}`:''}`}
   else if(o.status==='entregue'){const pr=proxRevisao(o);s+=`\nObrigado pela confiança!\nGarantia de ${cf.garantia} dias na mão de obra, até ${dataBR(garantiaAte(o))}.\nPróxima revisão sugerida: ${dataBR(pr.data)}${pr.km?' ou aos '+km(pr.km):''}.${instaDe(cf)?`\n📸 Siga a gente no Instagram: ${instaDe(cf)}`:''}`}
   else s+=`\nGarantia de ${cf.garantia} dias no serviço.`;
   return s;
@@ -139,7 +139,7 @@ function vDoc(){
   ${secaoPagamento(o)}
   ${secaoFotos(o)}
   ${secaoHistorico(o)}
-  ${st.fotoAberta?visorFoto(o):''}${st.assinar===o.id?visorAssinatura():''}${st.comparar===o.id?visorComparar(o):''}${st.qr===o.id?visorQR(o):''}`;
+  ${st.fotoAberta?visorFoto(o):''}${st.assinar===o.id?visorAssinatura():''}${st.comparar===o.id?visorComparar(o):''}${st.qr===o.id?visorQR(o):''}${st.pix===o.id?visorPix(o):''}`;
 }
 
 function vClientes(){
@@ -199,6 +199,10 @@ function vConfig(){
     <label class="span">Endereço<input data-cfg="end" value="${h(c.end)}"></label>
     <label class="span">Link do Google Maps<input data-cfg="mapa" inputmode="url" value="${h(c.mapa??((window.VAZ_CONFIG||{}).mapa||''))}" placeholder="https://maps.app.goo.gl/..."></label>
     <label class="span">Instagram da oficina<input data-cfg="insta" inputmode="url" value="${h(c.insta??((window.VAZ_CONFIG||{}).instagram||''))}" placeholder="https://www.instagram.com/..."></label>
+    <label>Tipo da chave Pix<select data-cfg="pixTipo">${Object.entries(PIX_TIPOS).map(([k,v])=>`<option value="${k}"${(c.pixTipo||'cpf')===k?' selected':''}>${v}</option>`).join('')}</select></label>
+    <label>Chave Pix<input data-cfg="pixChave" value="${h(c.pixChave||'')}" placeholder="Vazio: não cobra por Pix"></label>
+    <label>Nome no Pix (como no banco)<input data-cfg="pixNome" value="${h(c.pixNome||'')}" placeholder="${h(c.nome)}"></label>
+    <label>Cidade no Pix<input data-cfg="pixCidade" value="${h(c.pixCidade||'')}" placeholder="São Miguel Arcanjo"></label>
     <label>Lembrar revisão após (meses)<input data-cfg="meses" inputmode="numeric" value="${h(c.meses)}"></label>
     <label>Validade do orçamento (dias)<input data-cfg="validade" inputmode="numeric" value="${h(c.validade)}"></label>
     <label>Garantia (dias)<input data-cfg="garantia" inputmode="numeric" value="${h(c.garantia)}"></label>
