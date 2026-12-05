@@ -14,7 +14,7 @@ const NUVEM_URL=TESTE?'':(window.VAZ_CONFIG&&window.VAZ_CONFIG.nuvemUrl)||'';
 const NUVEM_CHAVE=TESTE?'':(window.VAZ_CONFIG&&window.VAZ_CONFIG.nuvemChave)||'';
 const OFICINA_INICIAL={nome:'Auto Mecânica Levi',sigla:'LEVI',dono:'Levi',tel:'(15) 99766-0572',end:'Av. Viticultores, 258 - Vila Rica, São Miguel Arcanjo - SP',
   mapa:(window.VAZ_CONFIG&&window.VAZ_CONFIG.mapa)||'', // link do Google Maps ("Como chegar")
-  horario:['','','','','','',''], // domingo..sábado: o Levi preenche em Ajustes
+  horario:['Fechado','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00'], // domingo..sábado (ficha do Google); muda em Ajustes
   cor:'levi',logo:'',
   catalogo:[ // preços sugeridos para começar: o Levi confere e ajusta em Ajustes → Serviços e preços
     ['mao','Troca de óleo e filtro',40],['mao','Alinhamento',60],['mao','Balanceamento (4 rodas)',80],['mao','Diagnóstico com scanner',80],
@@ -58,7 +58,7 @@ function seed(){
   const agenda=[[0,'09:00','c2','k2','Troca de óleo e filtros'],[0,'14:30','c4','k5','Barulho na suspensão'],[1,'08:30','c1','k1','Revisão completa']]
     .map(([d,hora,clienteId,carroId,obs])=>{const t=new Date();t.setDate(t.getDate()+d);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());const cl=c.find(x=>x.id===clienteId),kk=k.find(x=>x.id===carroId);
       return {id:uid(),data:t.toISOString().slice(0,10),hora,nome:cl.nome,tel:cl.tel,placa:kk.placa,veiculo:kk.modelo,servico:obs,obs:'',status:'marcado'}});
-  return {cfg:{...JSON.parse(JSON.stringify(OFICINA_INICIAL)),horario:['Fechado','08:00–18:00','08:00–18:00','08:00–18:00','08:00–18:00','08:00–18:00','08:00–12:00'],demo:true,meses:6,validade:7,garantia:90,seq:8},clientes:c,carros:k,os,agenda};
+  return {cfg:{...JSON.parse(JSON.stringify(OFICINA_INICIAL)),horario:[...OFICINA_INICIAL.horario],demo:true,meses:6,validade:7,garantia:90,seq:8},clientes:c,carros:k,os,agenda};
 }
 // App de verdade: começa sem clientes, já com nome, telefone, endereço, logo e preços do Levi.
 function vazio(){return {cfg:{...JSON.parse(JSON.stringify(OFICINA_INICIAL)),demo:false,meses:6,validade:7,garantia:90,seq:0},clientes:[],carros:[],os:[],equipe:[],agenda:[]}}

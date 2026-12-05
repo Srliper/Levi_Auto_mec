@@ -31,8 +31,8 @@ export const SITE = {
   telefone: '(15) 99766-0572',
   whatsapp: '5515997660572',
   endereco: 'Av. Viticultores, 258 · Vila Rica · São Miguel Arcanjo - SP',
-  // Troque pelo horário real quando o Levi confirmar, ex.: ['Segunda a sexta: 8h às 18h', 'Sábado: 8h às 12h']
-  horario: ['Horário: consulte pelo WhatsApp'],
+  // Horário da ficha do Google
+  horario: ['Segunda a sábado: 9h às 18h', 'Domingo: fechado'],
 
   google: {
     nota: '4,9',
