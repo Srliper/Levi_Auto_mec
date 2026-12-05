@@ -21,7 +21,7 @@ export interface Depoimento { nome: string; cidade?: string; estrelas: number; t
 
 // Local da oficina no Google Maps (o link que o Levi mandou). Endereço e avaliações apontam para ele.
 const FICHA_GOOGLE = 'https://maps.app.goo.gl/4oqgvptNpKwpTDEF6'; // o mesmo link fica em public/config.js (mapa)
-const BUSCA_MAPA = 'Auto Mecânica Levi, São Miguel Arcanjo - SP';
+const BUSCA_MAPA = 'Auto Mecânica Levi, Av. Viticultores, 258 - Vila Rica, São Miguel Arcanjo - SP, 18230-000';
 
 export const SITE = {
   nome: 'Auto Mecânica Levi',
@@ -30,7 +30,7 @@ export const SITE = {
   slogan: 'Seu carro em boas mãos, no bairro Vila Rica.',
   telefone: '(15) 99766-0572',
   whatsapp: '5515997660572',
-  endereco: 'Av. Viticultores, 258 · Vila Rica · São Miguel Arcanjo - SP',
+  endereco: 'Av. Viticultores, 258 · Vila Rica · São Miguel Arcanjo - SP · 18230-000',
   // Horário da ficha do Google
   horario: ['Segunda a sábado: 9h às 18h', 'Domingo: fechado'],
 
