@@ -70,7 +70,7 @@ export const SITE = {
   // Para usar fotos (public/img/motor/motor-001.webp até motor-030.webp), mude frames para 30. Veja docs/MOTOR.md.
   // Vídeo do Google Flow em quadros (scripts/quadros.sh). celular: false = no celular fica o motor desenhado (mais leve)
   // marcas: segundo do vídeo em que começa cada uma das 10 etapas do texto (duracao = tamanho do vídeo em segundos)
-  motor: { frames: 120, pasta: '/img/motor/', prefixo: 'motor-', extensao: '.webp', celular: false,
+  motor: { frames: 242, pasta: '/img/motor/', prefixo: 'motor-', extensao: '.webp', celular: false,
     duracao: 8.04, marcas: [0, 0.35, 1.0, 1.8, 2.4, 3.0, 3.6, 4.2, 5.2, 6.0] },
 
   // Exemplo: { nome: 'Maria S.', cidade: 'São Miguel Arcanjo', estrelas: 5, texto: 'Texto real do cliente.' }
