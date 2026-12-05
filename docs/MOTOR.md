@@ -51,6 +51,14 @@ bash scripts/quadros.sh caminho/do/motor.mp4
 O script cria `public/img/motor/motor-001.webp`, `motor-002.webp`… (cerca de 120 quadros, 1280 px, ~3 a 6 MB no total)
 e mostra quantos quadros saíram.
 
+Dica: se o motor ocupa só o meio do vídeo, recorte antes para ele ficar maior na tela
+(o vídeo atual foi recortado assim, e os pretos foram escurecidos para sumir no fundo):
+
+```bash
+ffmpeg -i motor.mp4 -an -vf "crop=800:720:240:0,colorlevels=rimin=0.07:gimin=0.07:bimin=0.07" -crf 14 motor-recorte.mp4
+bash scripts/quadros.sh motor-recorte.mp4 120 800
+```
+
 ## 4. Ligar no site
 
 Em `src/data/site.ts`, troque `frames: 0` pelo número de quadros que o script mostrou:
@@ -60,5 +68,7 @@ motor: { frames: 120, pasta: '/img/motor/', prefixo: 'motor-', extensao: '.webp'
 ```
 
 Pronto: o site desenha os quadros num `<canvas>` conforme a rolagem, e as 10 etapas do texto acompanham.
+O vídeo aparece em telas a partir de 1024 px; no celular continua o motor desenhado (mais leve). Para usar o vídeo
+também no celular, troque `celular: false` por `celular: true`. Com economia de dados ou internet 2G/3G, fica o desenho.
 Com "reduzir movimento" ligado no celular, aparece o motor montado, sem animação. Para voltar ao motor desenhado,
 use `frames: 0`.

@@ -68,7 +68,8 @@ export const SITE = {
 
   // Animação do motor. Com frames: 0, o site monta o motor desenhado em código.
   // Para usar fotos (public/img/motor/motor-001.webp até motor-030.webp), mude frames para 30. Veja docs/MOTOR.md.
-  motor: { frames: 0, pasta: '/img/motor/', prefixo: 'motor-', extensao: '.webp' },
+  // Vídeo do Google Flow em quadros (scripts/quadros.sh). celular: false = no celular fica o motor desenhado (mais leve)
+  motor: { frames: 120, pasta: '/img/motor/', prefixo: 'motor-', extensao: '.webp', celular: false },
 
   // Exemplo: { nome: 'Maria S.', cidade: 'São Miguel Arcanjo', estrelas: 5, texto: 'Texto real do cliente.' }
   depoimentos: [] as Depoimento[]
