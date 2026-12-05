@@ -11,7 +11,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Auto Mecânica Levi · São Miguel Arcanjo',
   description: 'Mecânica de confiança em São Miguel Arcanjo-SP: troca de óleo, freios, suspensão, alinhamento, diagnóstico eletrônico, ar-condicionado e revisão. Agende online e acompanhe seu carro em tempo real.',
-  icons: { icon: '/img/icone.svg' },
+  icons: { icon: '/img/icone-levi.png', apple: '/img/icone-levi.png' },
   openGraph: {
     title: 'Auto Mecânica Levi',
     description: 'Agende online e acompanhe seu carro em tempo real. Vila Rica · São Miguel Arcanjo-SP.',

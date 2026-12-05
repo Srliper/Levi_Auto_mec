@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Cog, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { SITE } from '@/data/site';
 import { telHref } from '@/lib/util';
 
@@ -46,10 +46,8 @@ export default function Cabecalho() {
     <header className={`fixed inset-x-0 top-0 z-50 h-[68px] transition-[background-color,box-shadow,backdrop-filter] duration-300 ${solido || aberto ? 'bg-preto/75 shadow-[0_1px_0_var(--color-linha)] backdrop-blur-xl backdrop-saturate-150' : ''}`}>
       <div className="mx-auto flex h-full max-w-[1200px] items-center gap-4 px-4">
         <a href="#inicio" className="group mr-auto flex items-center gap-2.5 no-underline" aria-label={`${SITE.nome}, voltar ao início`}>
-          <span className="relative grid size-10 place-items-center" aria-hidden="true">
-            <Cog className="absolute inset-0 size-10 text-ambar/35 motion-safe:animate-girar group-hover:[animation-duration:2.5s]" strokeWidth={1.6} />
-            <img src="/img/icone.svg" alt="" width={32} height={32} className="relative size-8" />
-          </span>
+          <img src="/img/logo-levi.png" alt="" width={801} height={574} aria-hidden="true"
+            className="h-12 w-auto transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-105" />
           <span className="flex flex-col font-num text-xl leading-none font-black tracking-[.12em]">
             LEVI<small className="font-sans text-[.58rem] leading-relaxed font-semibold tracking-[.28em] text-ambar uppercase">Auto Mecânica</small>
           </span>

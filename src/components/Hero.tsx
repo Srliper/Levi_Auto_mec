@@ -61,7 +61,7 @@ function CelularApp({ mx, my }: { mx: MotionValue<number>; my: MotionValue<numbe
           <span className="absolute top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
           {/* topo do app */}
           <div className="flex items-center gap-2">
-            <img src="/img/icone.svg" alt="" className="size-7" />
+            <img src="/img/icone-levi.png" alt="" className="size-7 rounded-md" />
             <span className="font-num text-sm font-black tracking-[.15em]">LEVI</span>
             <span className="ml-auto rounded-full bg-verde/15 px-2 py-0.5 text-[.55rem] font-bold text-verde">AO VIVO</span>
           </div>

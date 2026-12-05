@@ -26,7 +26,7 @@ export default function Rodape() {
 
       <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <img src="/img/logo.svg" alt={SITE.nome} loading="lazy" width={700} height={216} className="h-auto w-56" />
+          <img src="/img/logo-levi.png" alt={SITE.nome} loading="lazy" width={801} height={574} className="h-auto w-56" />
           <p className="mt-4 max-w-[36ch] text-texto-2">{SITE.slogan}</p>
           {redes.length > 0 && (
             <div className="mt-4 flex gap-2">
