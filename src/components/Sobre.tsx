@@ -13,6 +13,10 @@ const CHECKS = [
   'Garantia de 90 dias nos serviços',
   'Histórico do seu carro guardado e lembrete de revisão'
 ];
+const FOTOS = [
+  { src: '/img/motor-montagem.jpg', alt: 'Motor sendo montado no cofre do carro, com o cabeçote aberto e o coletor de admissão instalado', legenda: 'Motor sendo montado na oficina' },
+  { src: '/img/motor-bloco.jpg', alt: 'Bloco do motor pintado de preto, com os quatro pistões novos à mostra', legenda: 'Bloco do motor pronto para a montagem' }
+];
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
 // Relógio de ponteiros em tempo real (só no navegador, para não divergir do HTML gerado no build)
@@ -69,7 +73,7 @@ export default function Sobre() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Revelar>
             <figure className="relative">
-              <img src="/img/oficina.jpg" alt="Mecânico conferindo anotações na oficina, com um carro de capô aberto ao fundo" loading="lazy" width={960} height={540}
+              <img src="/img/oficina.jpg" alt="Equipe da Auto Mecânica Levi no elevador automotivo da oficina, fazendo sinal de positivo" loading="lazy" width={960} height={720}
                 className="aspect-[4/3] w-full rounded-3xl object-cover shadow-funda ring-1 ring-linha" />
               <figcaption>
                 <a href={SITE.google.ficha} target="_blank" rel="noopener"
@@ -105,7 +109,19 @@ export default function Sobre() {
           </Revelar>
         </div>
 
-        <div className="mt-20 grid gap-4 lg:grid-cols-3">
+        <div className="mt-20 grid gap-4 sm:grid-cols-2">
+          {FOTOS.map((f, i) => (
+            <Revelar key={f.src} atraso={i * 0.08}>
+              <figure className="group relative overflow-hidden rounded-3xl ring-1 ring-linha">
+                <img src={f.src} alt={f.alt} loading="lazy" width={720} height={720}
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-preto/90 to-transparent p-5 pt-16 font-bold">{f.legenda}</figcaption>
+              </figure>
+            </Revelar>
+          ))}
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <Revelar>
             <section aria-labelledby="dicasTitulo" className={painel}>
               <h3 id="dicasTitulo" className={titulo}>Dicas da oficina</h3>
