@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedir orçamento</title>
+<meta name="description" content="Descreva o problema do seu carro e a oficina chama você no WhatsApp com o orçamento.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" type="image/png" href="../icon-192.png">
+
+<style>
+/* Página pública: o cliente da oficina descreve o problema do carro. */
+:root{--bg:#eff0f2;--surface:#fff;--sunk:#f6f7f8;--ink:#18181b;--muted:#5f6068;--line:#d9dade;--steel:#141416;--steel-ink:#f2f3f5;--accent:#f28c28;--accent-ink:#141416;--ok:#1f8a4c;--ok-bg:#dcf2e4;--bad:#b3261e;--bad-bg:#fbe3e1;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--surface:#1f1f22;--sunk:#18181b;--ink:#ececee;--muted:#a2a2aa;--line:#34343a;--steel:#0f0f10;--ok:#5fd08e;--ok-bg:#163526;--bad:#ff8a80;--bad-bg:#3d1714;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body)}
+.topo{background:var(--steel);color:var(--steel-ink);padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px))}
+.topo .in,.corpo{max-width:560px;margin:0 auto}
+.topo small{display:block;color:var(--accent);font:700 .8rem var(--f-body);text-transform:uppercase;letter-spacing:.08em}
+.topo h1{margin:4px 0 2px;font:700 2rem/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.topo p{margin:0;opacity:.85;font-size:.95rem}
+.corpo{padding:18px max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.95rem}
+label span{font-weight:400;color:var(--muted);font-size:.85rem}
+input,select,textarea{font:inherit;font-size:17px;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
+textarea{min-height:120px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:380px){.duas{grid-template-columns:1fr}}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;border:0;font:700 1.05rem var(--f-body);cursor:pointer;text-decoration:none;padding:0 18px}
+.btn.principal{background:var(--accent);color:var(--accent-ink)}
+.btn.zap{background:#1f9d55;color:#fff}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.msg{padding:12px 14px;border-radius:10px;border:1px solid var(--bad);background:var(--bad-bg)}
+.ok{text-align:center;align-items:center}
+.ok .icone{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font:700 2rem var(--f-display)}
+.ok h2{margin:0;font:700 1.6rem var(--f-display);text-transform:uppercase}
+.zapTopo{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:8px 16px;border-radius:999px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none}
+.zapTopo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rod{text-align:center;color:var(--muted);font-size:.85rem}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/cliente.css">
+</head>
+<body>
+<header class="topo"><div class="in"><small>Pedido de orçamento</small><h1 id="oficina">Carregando…</h1><p id="contato"></p><a id="zapTopo" class="zapTopo" target="_blank" rel="noopener" hidden></a></div></header>
+<main class="corpo">
+  <form class="card" id="form" hidden novalidate>
+    <p style="margin:0">Conte o que está acontecendo com o seu carro. A oficina recebe na hora e chama você no WhatsApp com o orçamento.</p>
+    <label>Seu nome<input id="nome" autocomplete="name" maxlength="80" required></label>
+    <label>Seu WhatsApp<input id="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(15) 99999-9999" required></label>
+    <div class="duas">
+      <label>Placa <span>(opcional)</span><input id="placa" maxlength="8" placeholder="ABC1D23" style="text-transform:uppercase"></label>
+      <label>Carro <span>(opcional)</span><input id="veiculo" maxlength="60" placeholder="Ex.: Gol 2015"></label>
+    </div>
+    <label>O que está acontecendo?<textarea id="problema" maxlength="1000" required placeholder="Ex.: barulho na roda da frente quando freio, começou semana passada."></textarea></label>
+    <label>Quando pode levar o carro?<select id="preferencia"><option>Quando puder</option><option>Hoje</option><option>Amanhã</option><option>Esta semana</option><option>Semana que vem</option></select></label>
+    <label class="mel" aria-hidden="true">Não preencha<input id="site" tabindex="-1" autocomplete="off"></label>
+    <div id="erro"></div>
+    <button class="btn principal" type="submit" id="enviar">Enviar pedido</button>
+    <p class="rod" style="margin:0">Seus dados vão só para a oficina, para ela responder o seu pedido. <a href="../privacidade/" style="color:inherit">Privacidade e termos</a></p>
+  </form>
+  <section class="card ok" id="sucesso" hidden>
+    <div class="icone" aria-hidden="true">✓</div>
+    <h2>Pedido enviado</h2>
+    <p style="margin:0">A oficina recebeu e vai chamar você no WhatsApp. Se for urgente, fale agora:</p>
+    <a class="btn zap" id="zap" target="_blank" rel="noopener" style="width:100%">Falar com a oficina no WhatsApp</a>
+  </section>
+  <section class="card" id="falha" hidden><p style="margin:0" id="falhaTxt"></p></section>
+</main>
+<script src="../../config.js"></script>
+<script>
+(() => {
+  "use strict";
+  const CFG = window.VAZ_CONFIG || {}, URL_BASE = (CFG.nuvemUrl || '').replace(/\/+$/, ''), CHAVE = CFG.nuvemChave || '';
+  const oid = new URLSearchParams(location.search).get('o') || '';
+  const $ = id => document.getElementById(id);
+  let oficina = null;
+  const soDig = s => String(s || '').replace(/\D/g, '');
+  // No computador abre o WhatsApp Web direto na conversa; no celular abre o aplicativo do WhatsApp.
+  const ehCelular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const zap = (tel, txt) => { let d = soDig(tel); if (d.length && d.length <= 11) d = '55' + d; const t = txt ? encodeURIComponent(txt) : ''; return ehCelular ? 'https://wa.me/' + d + (t ? '?text=' + t : '') : 'https://web.whatsapp.com/send?phone=' + d + (t ? '&text=' + t : ''); };
+  function falha(t) { $('oficina').textContent = 'Pedido de orçamento'; $('falhaTxt').textContent = t; $('falha').hidden = false; $('form').hidden = true; }
+  async function rest(caminho, metodo, corpo, prefer) {
+    const r = await fetch(URL_BASE + caminho, {method: metodo, headers: {'apikey': CHAVE, 'Content-Type': 'application/json', ...(prefer ? {Prefer: prefer} : {})}, body: corpo ? JSON.stringify(corpo) : undefined});
+    const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!r.ok) throw new Error((j && (j.message || j.msg)) || ('Erro ' + r.status));
+    return j;
+  }
+  async function iniciar() {
+    if (!URL_BASE || !CHAVE) return falha('Esta página ainda não está configurada.');
+    if (!/^[0-9a-f-]{36}$/i.test(oid)) return falha('Link incompleto. Peça à oficina o link de pedido de orçamento.');
+    try {
+      const r = await rest('/rest/v1/rpc/oficina_publica', 'POST', {oid});
+      oficina = r && r[0];
+      if (!oficina) return falha('Não encontramos esta oficina. Peça à oficina um link novo.');
+      $('oficina').textContent = oficina.nome || 'Oficina';
+      document.title = 'Pedir orçamento · ' + (oficina.nome || 'Oficina');
+      $('contato').textContent = oficina.endereco || '';
+      if (oficina.endereco && /^https:\/\//.test(CFG.mapa || '')) { const a = document.createElement('a'); a.href = CFG.mapa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' · Como chegar'; $('contato').append(a); }
+      if (soDig(oficina.telefone)) { const a = $('zapTopo'); a.textContent = 'WhatsApp ' + oficina.telefone; a.href = zap(oficina.telefone, 'Olá! Quero um orçamento para o meu carro.'); a.hidden = false; }
+      $('form').hidden = false;
+    } catch (e) { falha('Não foi possível abrir a página agora. Verifique a internet e tente de novo.'); }
+  }
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim(), erro = $('erro');
+    erro.innerHTML = '';
+    if (v('site')) return; // campo invisível preenchido = robô
+    const nome = v('nome'), telefone = v('telefone'), problema = v('problema');
+    const mostra = (t, campo) => { erro.innerHTML = '<div class="msg"></div>'; erro.firstChild.textContent = t; if (campo) $(campo).focus(); };
+    if (nome.length < 2) return mostra('Digite seu nome.', 'nome');
+    if (soDig(telefone).length < 10) return mostra('Digite seu WhatsApp com DDD, por exemplo (15) 99999-9999.', 'telefone');
+    if (problema.length < 3) return mostra('Conte o que está acontecendo com o carro.', 'problema');
+    const placa = v('placa').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const corpo = {oficina_id: oid, nome, telefone, placa: placa || null, veiculo: v('veiculo') || null, problema, preferencia: $('preferencia').value};
+    const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+    try {
+      await rest('/rest/v1/pedidos', 'POST', corpo, 'return=minimal');
+      $('form').hidden = true; $('sucesso').hidden = false;
+      const txt = `Olá! Acabei de enviar um pedido de orçamento pelo site.\nNome: ${nome}\n${placa ? 'Placa: ' + placa + '\n' : ''}${corpo.veiculo ? 'Carro: ' + corpo.veiculo + '\n' : ''}Problema: ${problema}`;
+      $('zap').href = zap(oficina.telefone, txt);
+      if (!soDig(oficina.telefone)) $('zap').hidden = true;
+      window.scrollTo(0, 0);
+    } catch (er) {
+      mostra(/muitos pedidos/i.test(er.message) ? er.message : 'Não foi possível enviar agora. Verifique a internet e tente de novo.');
+      b.disabled = false; b.textContent = 'Enviar pedido';
+    }
+  });
+  iniciar();
+})();
+</script>
+</body>
+</html>
