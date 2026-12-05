@@ -140,8 +140,12 @@ export default function MotorScroll() {
       trigger: secao.current, start: 'top top', end: 'bottom bottom', scrub: 1,
       onUpdate: (s) => {
         progresso(s.progress);
-        setEtapa(Math.min(N - 1, Math.floor(s.progress * N * 0.999)));
-        const q = Math.round(s.progress * (frames - 1));
+        // O vídeo anda nos primeiros 88% da rolagem; no resto o motor fica montado (pausa no fim)
+        const v = Math.min(1, s.progress / 0.88), seg = v * SITE.motor.duracao;
+        let e = 0;
+        while (e + 1 < N && seg >= (SITE.motor.marcas[e + 1] ?? Infinity)) e++;
+        setEtapa(e);
+        const q = Math.round(v * (frames - 1));
         if (q !== atual) requestAnimationFrame(() => desenhar(q));
       }
     });
