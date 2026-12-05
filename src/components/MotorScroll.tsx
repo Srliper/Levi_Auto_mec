@@ -39,6 +39,18 @@ export default function MotorScroll() {
   const [montado, setMontado] = useState(false);
   const frames = SITE.motor.frames;
   const estatico = !!reduz;
+  // Vídeo em quadros só onde vale a pena: tela grande (ou celular liberado em site.ts) e sem economia de dados.
+  // Começa sempre no motor desenhado (igual ao HTML gerado no build) e troca depois de abrir a página.
+  const [video, setVideo] = useState(false);
+  useEffect(() => {
+    if (frames <= 0) return;
+    const rede = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lenta = !!rede?.saveData || /(^|-)2g|3g/.test(rede?.effectiveType || '');
+    const mq = matchMedia('(min-width: 1024px)');
+    const decidir = () => setVideo(!lenta && (SITE.motor.celular || mq.matches));
+    decidir(); mq.addEventListener('change', decidir);
+    return () => mq.removeEventListener('change', decidir);
+  }, [frames]);
 
   const progresso = (p: number) => {
     barra.current?.style.setProperty('transform', `scaleX(${p.toFixed(4)})`);
@@ -46,7 +58,7 @@ export default function MotorScroll() {
   };
 
   useGSAP(() => {
-    if (estatico || frames > 0) return;
+    if (estatico || video) return;
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', duration: 1 } });
     const inicio: number[] = [];
     const passo = (fn: () => void) => { inicio.push(tl.duration()); fn(); };
@@ -85,11 +97,11 @@ export default function MotorScroll() {
     });
     // Fontes carregadas mudam alturas: recalcula as posições
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  }, { scope: secao, dependencies: [estatico, frames] });
+  }, { scope: secao, dependencies: [estatico, video], revertOnUpdate: true });
 
   // Modo fotos: sequência de quadros num canvas, desenhados "contain" e centralizados
   useEffect(() => {
-    if (estatico || frames <= 0 || !canvas.current || !secao.current) return;
+    if (estatico || !video || !canvas.current || !secao.current) return;
     const cv = canvas.current, ctx = cv.getContext('2d');
     if (!ctx) return;
     const imgs: HTMLImageElement[] = [];
@@ -100,8 +112,15 @@ export default function MotorScroll() {
       if (!im?.complete || !im.naturalWidth) return;
       const k = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
       const w = im.naturalWidth * k, h = im.naturalHeight * k;
+      const x = (cv.width - w) / 2, y = (cv.height - h) / 2;
+      ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+      ctx.drawImage(im, x, y, w, h);
+      // Bordas do quadro esfumadas: o fundo preto do vídeo some no fundo da seção
+      const g = ctx.createRadialGradient(cv.width / 2, cv.height / 2, Math.min(w, h) * 0.36, cv.width / 2, cv.height / 2, Math.max(w, h) * 0.56);
+      g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
     };
     for (let i = 1; i <= frames; i++) {
       const im = new Image();
@@ -127,7 +146,7 @@ export default function MotorScroll() {
       }
     });
     return () => { removeEventListener('resize', ajustar); st.kill(); };
-  }, [estatico, frames]);
+  }, [estatico, video, frames]);
 
   const classes = ['motor', estatico && 'estatico', (estatico || montado) && 'montado'].filter(Boolean).join(' ');
   return (
@@ -161,8 +180,8 @@ export default function MotorScroll() {
         </div>
 
         <div className="motor__visual relative order-1 grid h-[42svh] place-items-center lg:order-2 lg:h-[72svh]" aria-hidden="true">
-          {frames > 0 && !estatico && <canvas ref={canvas} className="size-full" />}
-          <MotorSvg oculto={frames > 0 && !estatico} />
+          {video && !estatico && <canvas ref={canvas} className="motor__video size-full" />}
+          <MotorSvg oculto={video && !estatico} />
           <p className="motor__pronto absolute bottom-0 left-1/2 inline-flex items-center gap-2 rounded-full bg-verde/10 px-4 py-2 text-sm font-bold whitespace-nowrap text-verde ring-1 ring-verde/40 ring-inset">
             <CheckCircle2 className="size-4" /> Motor montado · revisado · pronto
           </p>
