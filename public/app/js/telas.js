@@ -85,7 +85,7 @@ function vEditor(){
 
 function textoZap(o){
   const k=carro(o.carroId),c=cliente(k.clienteId),cf=db.cfg;
-  const mapaDe=c=>c.mapa??((window.VAZ_CONFIG||{}).mapa||'');
+  const mapaDe=c=>c.mapa??((window.VAZ_CONFIG||{}).mapa||''),instaDe=c=>c.insta??((window.VAZ_CONFIG||{}).instagram||'');
   const tipo=o.status==='orcamento'?'Orçamento':'Ordem de serviço';
   const linhas=t=>o.itens.filter(i=>i.tipo===t).map(i=>`• ${i.qtd}x ${i.desc} — ${brl(i.qtd*i.valor)}`).join('\n');
   const p=linhas('peca'),m=linhas('mao');
@@ -96,7 +96,7 @@ function textoZap(o){
   s+=`\n*Total: ${brl(totalOS(o))}*\n`;
   if(o.status==='orcamento')s+=`\nOrçamento válido por ${cf.validade} dias. Responda *SIM* para aprovar.`;
   else if(o.status==='pronto'){const fa=saldoDe(o);s+=`\nSeu carro está pronto para retirar! 🚗${fa&&fa<totalOS(o)?`\nFalta pagar: ${brl(fa)}`:''}\nAtendemos ${(cf.horario||[])[new Date().getDay()]&&(cf.horario||[])[new Date().getDay()]!=='Fechado'?'hoje das '+cf.horario[new Date().getDay()].replace('–',' às '):'no horário da oficina'}.${mapaDe(cf)?`\n📍 Como chegar: ${mapaDe(cf)}`:''}`}
-  else if(o.status==='entregue'){const pr=proxRevisao(o);s+=`\nObrigado pela confiança!\nGarantia de ${cf.garantia} dias na mão de obra, até ${dataBR(garantiaAte(o))}.\nPróxima revisão sugerida: ${dataBR(pr.data)}${pr.km?' ou aos '+km(pr.km):''}.`}
+  else if(o.status==='entregue'){const pr=proxRevisao(o);s+=`\nObrigado pela confiança!\nGarantia de ${cf.garantia} dias na mão de obra, até ${dataBR(garantiaAte(o))}.\nPróxima revisão sugerida: ${dataBR(pr.data)}${pr.km?' ou aos '+km(pr.km):''}.${instaDe(cf)?`\n📸 Siga a gente no Instagram: ${instaDe(cf)}`:''}`}
   else s+=`\nGarantia de ${cf.garantia} dias no serviço.`;
   return s;
 }
@@ -197,6 +197,7 @@ function vConfig(){
     <label class="span">Telefone / WhatsApp<input data-cfg="tel" value="${h(c.tel)}"></label>
     <label class="span">Endereço<input data-cfg="end" value="${h(c.end)}"></label>
     <label class="span">Link do Google Maps<input data-cfg="mapa" inputmode="url" value="${h(c.mapa??((window.VAZ_CONFIG||{}).mapa||''))}" placeholder="https://maps.app.goo.gl/..."></label>
+    <label class="span">Instagram da oficina<input data-cfg="insta" inputmode="url" value="${h(c.insta??((window.VAZ_CONFIG||{}).instagram||''))}" placeholder="https://www.instagram.com/..."></label>
     <label>Lembrar revisão após (meses)<input data-cfg="meses" inputmode="numeric" value="${h(c.meses)}"></label>
     <label>Validade do orçamento (dias)<input data-cfg="validade" inputmode="numeric" value="${h(c.validade)}"></label>
     <label>Garantia (dias)<input data-cfg="garantia" inputmode="numeric" value="${h(c.garantia)}"></label>

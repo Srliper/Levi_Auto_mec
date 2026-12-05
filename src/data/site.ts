@@ -43,7 +43,7 @@ export const SITE = {
   },
 
   redes: {
-    instagram: '',  // cole o link, se a oficina tiver
+    instagram: 'https://www.instagram.com/auto_mecanica_levi/',
     facebook: '',
     tiktok: '',
     youtube: ''

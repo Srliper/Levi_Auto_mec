@@ -20,6 +20,9 @@ window.VAZ_CONFIG = {
   // Local da oficina no Google Maps: aparece no site, no app e nas páginas do cliente ("Como chegar").
   mapa: 'https://maps.app.goo.gl/4oqgvptNpKwpTDEF6',
 
+  // Instagram da oficina: aparece no app e nas páginas do cliente.
+  instagram: 'https://www.instagram.com/auto_mecanica_levi/',
+
   // Domínio próprio da oficina, quando estiver ligado (ex.: 'mecanicalevi.com.br').
   dominio: ''
 };

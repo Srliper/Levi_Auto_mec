@@ -1,4 +1,4 @@
-const CACHE='levi-oficina-v5';
+const CACHE='levi-oficina-v6';
 const ARQS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./logo.png','../config.js','./css/app.css','./css/levi.css','./js/base.js','./js/dados.js','./js/nuvem.js','./js/recursos.js','./js/telas.js','./js/acoes.js','./vendor/qrcode-generator-1.4.4.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});

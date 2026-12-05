@@ -74,6 +74,7 @@ td{padding:8px 4px;border-bottom:1px dotted var(--line);vertical-align:top}
     <p class="rod" id="atual" style="margin:0;text-align:left"></p>
     <a class="btn zap" id="zap" target="_blank" rel="noopener">Falar com a oficina no WhatsApp</a>
     <a class="btn recusa" id="mapa" target="_blank" rel="noopener" hidden style="margin-top:10px">📍 Como chegar na oficina</a>
+    <a class="btn recusa" id="insta" target="_blank" rel="noopener" hidden style="margin-top:10px">📸 Instagram da oficina</a>
   </section>
   <section class="card" id="falha" hidden><p style="margin:0" id="falhaTxt"></p></section>
   <p class="rod"><a href="../privacidade/" style="color:inherit">Privacidade e termos de uso</a></p>
@@ -112,6 +113,7 @@ td{padding:8px 4px;border-bottom:1px dotted var(--line);vertical-align:top}
       $('zap').href = zap(reg.oficina_tel, 'Olá! Sobre o meu ' + (d.veiculo || 'carro') + ' (placa ' + (d.placa || '') + '): ');
       $('zap').hidden = !soDig(reg.oficina_tel);
       if (/^https:\/\//.test(CFG.mapa || '')) { $('mapa').href = CFG.mapa; $('mapa').hidden = false; }
+      if (/^https:\/\/(www\.)?instagram\.com\//.test(CFG.instagram || '')) { $('insta').href = CFG.instagram; $('insta').hidden = false; }
       $('info').hidden = false;
     } catch (e) { if ($('info').hidden) falha('Não foi possível abrir agora. Verifique a internet e tente de novo.'); }
   }
