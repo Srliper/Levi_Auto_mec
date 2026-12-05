@@ -1,0 +1,87 @@
+/* =====================================================================
+   Páginas que o cliente abre pelo link do WhatsApp (acompanhar, aprovar,
+   pedido, privacidade) no mesmo design do site da Levi: escuro profundo,
+   laranja neon #ff6b00 + ciano, vidro fosco e botões que afundam ao toque.
+   Carregado depois do <style> de cada página: muda só a aparência.
+   ===================================================================== */
+:root{
+  --bg:#07090d; --surface:rgba(255,255,255,.08); --sunk:rgba(0,0,0,.35); --ink:#eef3f8; --muted:#a3afbd; --line:rgba(255,255,255,.18);
+  --steel:rgba(9,11,16,.7); --steel-ink:#f4f7fa; --accent:#ff6b00; --accent-ink:#fff; --ciano:#22e4ff;
+  --ok:#4be39a; --ok-bg:rgba(75,227,154,.12); --bad:#ff6f61; --bad-bg:rgba(255,111,97,.12);
+  --f-display:"Saira Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --vidro:blur(16px) saturate(160%);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{--bg:#07090d;--surface:rgba(255,255,255,.08);--ink:#eef3f8;--line:rgba(255,255,255,.18)}}
+
+body{
+  background:
+    radial-gradient(70% 45% at 100% 0%,rgba(255,107,0,.24),transparent 70%),
+    radial-gradient(60% 40% at 0% 100%,rgba(34,228,255,.14),transparent 70%),
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/36px 36px,
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/36px 36px,
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--f-body);
+}
+
+/* Topo de vidro com linha neon; título grande em itálico */
+.topo, body > header{position:relative;background:var(--steel);backdrop-filter:var(--vidro);-webkit-backdrop-filter:var(--vidro);color:var(--steel-ink)}
+.topo::after, body > header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--ciano) 70%,transparent)}
+.topo small, body > header small{color:var(--accent);letter-spacing:.18em}
+.topo h1, body > header h1{font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:0;line-height:1;font-size:clamp(2rem,8vw,2.6rem)}
+.topo h1{text-shadow:0 0 30px rgba(255,107,0,.25)}
+
+/* Cartões de vidro */
+.card, main > section{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  backdrop-filter:var(--vidro);-webkit-backdrop-filter:var(--vidro);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.35)}
+main > section h2, .card h2, .ok h2{font-family:var(--f-display);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+main > section h2::after{content:"";display:block;width:40px;height:3px;margin-top:6px;border-radius:2px;transform:skewX(-12deg);background:linear-gradient(90deg,#ff3d00,var(--accent))}
+a{color:var(--ciano)}
+
+/* Campos com foco ciano */
+input,select,textarea{background:var(--sunk);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#7d8794}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ciano);box-shadow:0 0 0 4px rgba(34,228,255,.18)}
+select option{background:#12151b}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.zapTopo:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
+
+/* Botões táteis: afundam ao tocar e soltam uma onda de luz */
+.btn,.zapTopo{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;border-radius:14px;
+  text-transform:uppercase;letter-spacing:.04em;transition:transform .15s ease,box-shadow .25s}
+.btn::after,.zapTopo::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.6),rgba(34,228,255,.25) 45%,transparent 70%);
+  transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none}
+.btn:active,.zapTopo:active{transform:scale(.96);box-shadow:inset 0 3px 8px rgba(0,0,0,.35)!important}
+.btn:active::after,.zapTopo:active::after{animation:onda .5s ease-out}
+@keyframes onda{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(32);opacity:0}}
+.btn.principal{background:linear-gradient(135deg,#ff8a33,var(--accent) 55%,#ff3d00);color:#fff;
+  box-shadow:0 10px 30px rgba(255,107,0,.4),inset 0 1px 0 rgba(255,255,255,.3);animation:brilho 2.8s ease-in-out infinite}
+@keyframes brilho{50%{box-shadow:0 10px 44px rgba(255,107,0,.65),0 0 0 6px rgba(255,107,0,.12)}}
+.btn.zap,.zapTopo{background:#22c55e;color:#062b14;box-shadow:0 10px 26px rgba(34,197,94,.3)}
+.btn.recusa{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink)}
+
+/* Situação do carro (acompanhar) */
+.passos li:not(:last-child)::after{background:linear-gradient(var(--line),var(--line))}
+.passos li.feito:not(:last-child)::after{background:linear-gradient(var(--accent),var(--ciano))}
+.passos .b{background:rgba(255,255,255,.05);border-color:var(--line)}
+.passos li.feito .b{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 12px rgba(255,107,0,.5)}
+.passos li.agora .b{background:rgba(34,228,255,.15);border-color:var(--ciano);color:var(--ciano);box-shadow:0 0 0 6px rgba(34,228,255,.12),0 0 16px rgba(34,228,255,.5);animation:pulso 2s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 10px rgba(34,228,255,0),0 0 22px rgba(34,228,255,.7)}}
+.passos li.agora strong{color:#fff;font-family:var(--f-display);font-style:italic;text-transform:uppercase;font-size:1.25rem}
+
+/* Orçamento (aprovar) */
+th{color:var(--muted);border-bottom-color:var(--line)}
+td{border-bottom-color:rgba(255,255,255,.08)}
+.total{font-style:italic}
+.total > :last-child, .total b, .total strong{color:var(--accent);text-shadow:0 0 20px rgba(255,107,0,.4)}
+.estado{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.estado.nao{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.msg{background:var(--bad-bg);border-color:var(--bad)}
+.ok .icone{background:var(--ok-bg);color:var(--ok);box-shadow:0 0 30px rgba(75,227,154,.35)}
+.nota{color:var(--muted)!important}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
