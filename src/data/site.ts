@@ -20,7 +20,7 @@ export interface Dica { titulo: string; resumo: string; texto: string }
 export interface Depoimento { nome: string; cidade?: string; estrelas: number; texto: string }
 
 // Local da oficina no Google Maps (o link que o Levi mandou). Endereço e avaliações apontam para ele.
-const FICHA_GOOGLE = 'https://maps.app.goo.gl/4oqgvptNpKwpTDEF6';
+const FICHA_GOOGLE = 'https://maps.app.goo.gl/4oqgvptNpKwpTDEF6'; // o mesmo link fica em public/config.js (mapa)
 const BUSCA_MAPA = 'Auto Mecânica Levi, São Miguel Arcanjo - SP';
 
 export const SITE = {

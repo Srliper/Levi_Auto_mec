@@ -101,6 +101,7 @@ textarea{min-height:120px;resize:vertical}
       $('oficina').textContent = oficina.nome || 'Oficina';
       document.title = 'Pedir orçamento · ' + (oficina.nome || 'Oficina');
       $('contato').textContent = oficina.endereco || '';
+      if (oficina.endereco && /^https:\/\//.test(CFG.mapa || '')) { const a = document.createElement('a'); a.href = CFG.mapa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' · Como chegar'; $('contato').append(a); }
       if (soDig(oficina.telefone)) { const a = $('zapTopo'); a.textContent = 'WhatsApp ' + oficina.telefone; a.href = zap(oficina.telefone, 'Olá! Quero um orçamento para o meu carro.'); a.hidden = false; }
       $('form').hidden = false;
     } catch (e) { falha('Não foi possível abrir a página agora. Verifique a internet e tente de novo.'); }
