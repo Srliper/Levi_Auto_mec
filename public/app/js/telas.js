@@ -116,7 +116,7 @@ function vDoc(){
   ${secaoPeca(o)}
   ${secaoRastreio(o)}
   <article class="paper">
-    <div class="top"><div class="brand">${cf.logo||!cf.semLogoPadrao?`<span class="band"><img src="${cf.logo||LOGO_PADRAO}" alt="${h(cf.nome)}"></span>`:''}<div><h3>${h(cf.nome)}</h3><div>${h(cf.end)}</div><div>${h(cf.tel)}</div></div></div>
+    <div class="top"><div class="brand">${cf.logo||!cf.semLogoPadrao?`<span class="band"><img src="${cf.logo||LOGO_PADRAO}" alt="${h(cf.nome)}"></span>`:''}<div><h3>${h(cf.nome)}</h3><div>${h(cf.end)}</div><div>${h(cf.tel)}${(cf.tel2??OFICINA_INICIAL.tel2)?' · '+h(cf.tel2??OFICINA_INICIAL.tel2):''}</div></div></div>
     <div class="kind">${o.status==='orcamento'?'Orçamento':o.status==='entregue'?'Comprovante de entrega':'Ordem de serviço'}<span>Nº ${nOS(o.num)}</span><span>${dataBR(o.data)}</span></div></div>
     <div class="meta">
       <div><span>Cliente</span>${h(c.nome)}</div><div><span>Telefone</span>${h(c.tel)}</div>
@@ -195,6 +195,7 @@ function vConfig(){
     <label class="span">Nome da oficina<input data-cfg="nome" value="${h(c.nome)}"></label>
     <label class="span">Nome do dono<input data-cfg="dono" value="${h(c.dono)}" placeholder="Ex.: Levi"></label>
     <label class="span">Telefone / WhatsApp<input data-cfg="tel" value="${h(c.tel)}"></label>
+    <label class="span">Segundo WhatsApp (opcional)<input data-cfg="tel2" inputmode="tel" value="${h(c.tel2??OFICINA_INICIAL.tel2)}"></label>
     <label class="span">Endereço<input data-cfg="end" value="${h(c.end)}"></label>
     <label class="span">Link do Google Maps<input data-cfg="mapa" inputmode="url" value="${h(c.mapa??((window.VAZ_CONFIG||{}).mapa||''))}" placeholder="https://maps.app.goo.gl/..."></label>
     <label class="span">Instagram da oficina<input data-cfg="insta" inputmode="url" value="${h(c.insta??((window.VAZ_CONFIG||{}).instagram||''))}" placeholder="https://www.instagram.com/..."></label>

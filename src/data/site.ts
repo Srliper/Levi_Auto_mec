@@ -30,6 +30,7 @@ export const SITE = {
   slogan: 'Seu carro em boas mãos, no bairro Vila Rica.',
   telefone: '(15) 99766-0572',
   whatsapp: '5515997660572',
+  telefone2: '(15) 99685-2338', // segundo WhatsApp da oficina (do cartão)
   endereco: 'Av. Viticultores, 258 · Vila Rica · São Miguel Arcanjo - SP · 18230-000',
   // Horário da ficha do Google
   horario: ['Segunda a sábado: 9h às 18h', 'Domingo: fechado'],

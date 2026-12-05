@@ -12,7 +12,7 @@ const TESTE=!!window.MODO_TESTE;
 const chave=k=>TESTE?'teste-'+k:k; // nomes do que fica guardado no celular
 const NUVEM_URL=TESTE?'':(window.VAZ_CONFIG&&window.VAZ_CONFIG.nuvemUrl)||'';
 const NUVEM_CHAVE=TESTE?'':(window.VAZ_CONFIG&&window.VAZ_CONFIG.nuvemChave)||'';
-const OFICINA_INICIAL={nome:'Auto Mecânica Levi',sigla:'LEVI',dono:'Levi',tel:'(15) 99766-0572',end:'Av. Viticultores, 258 - Vila Rica, São Miguel Arcanjo - SP, 18230-000',
+const OFICINA_INICIAL={nome:'Auto Mecânica Levi',sigla:'LEVI',dono:'Levi',tel:'(15) 99766-0572',tel2:'(15) 99685-2338',end:'Av. Viticultores, 258 - Vila Rica, São Miguel Arcanjo - SP, 18230-000',
   mapa:(window.VAZ_CONFIG&&window.VAZ_CONFIG.mapa)||'', // link do Google Maps ("Como chegar")
   insta:(window.VAZ_CONFIG&&window.VAZ_CONFIG.instagram)||'', // link do Instagram da oficina
   horario:['Fechado','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00','09:00–18:00'], // domingo..sábado (ficha do Google); muda em Ajustes

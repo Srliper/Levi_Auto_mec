@@ -45,6 +45,7 @@ export default function Rodape() {
           <ul className="mt-2">
             <li><ZapLink texto="Olá! Vim pelo site e quero um orçamento." className={link}><IconeZap className="size-5 text-zap" /> WhatsApp</ZapLink></li>
             <li><a href={telHref(SITE.telefone)} className={link}><Phone className="size-5" aria-hidden="true" /> Ligar agora</a></li>
+            <li><ZapLink numero={SITE.telefone2} texto="Olá! Vim pelo site e quero um orçamento." className={link}><IconeZap className="size-5 text-zap" /> WhatsApp 2: {SITE.telefone2}</ZapLink></li>
             <li><a href={SITE.google.ficha} target="_blank" rel="noopener" className={`${link} items-start py-2`}><MapPin className="mt-0.5 size-5 shrink-0" aria-hidden="true" /> <span>{SITE.endereco}</span></a></li>
           </ul>
         </div>
