@@ -58,6 +58,16 @@ test('rastreamento: código inválido avisa e a demonstração anda até pronto'
   await expect(page.locator('.etapa[aria-current="step"]')).toHaveCount(1);
 });
 
+test('botão "Testar o app" abre a versão de teste com dados de exemplo', async ({ page, context }) => {
+  await page.goto('/');
+  const botao = page.locator('#testarApp a');
+  await expect(botao).toHaveAttribute('href', '/teste/');
+  const [aba] = await Promise.all([context.waitForEvent('page'), botao.click()]);
+  await aba.waitForLoadState();
+  await expect(aba).toHaveTitle(/Teste/);
+  expect(await aba.evaluate(() => window.MODO_TESTE === true && db.os.length > 0)).toBe(true);
+});
+
 test('com movimento reduzido o motor aparece montado, sem animação', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await ctx.newPage();

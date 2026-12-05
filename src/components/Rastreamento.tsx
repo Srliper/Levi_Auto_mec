@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { AlertTriangle, Check, ClipboardList, Cog, Flag, KeyRound, PackageSearch, ShieldCheck, Wrench, type LucideIcon } from 'lucide-react';
+import { AlertTriangle, Check, ClipboardList, Cog, Flag, KeyRound, PackageSearch, ShieldCheck, Smartphone, Wrench, type LucideIcon } from 'lucide-react';
 import { ETAPAS, ErroRastreio, buscarRastreio, extrairToken, type Rastreio } from '@/lib/rastreio';
 import { IconeZap, ZapLink } from './Zap';
 import Revelar from './Revelar';
@@ -225,6 +225,17 @@ export default function Rastreamento() {
               <button type="button" id="rastDemo" onClick={demonstracao} className="min-h-11 cursor-pointer font-bold text-ambar underline underline-offset-4 hover:text-ambar-claro">Veja uma demonstração</button>
             </p>
           </form>
+        </Revelar>
+
+        <Revelar>
+          <div id="testarApp" className="mt-4 flex flex-col gap-4 rounded-2xl bg-grafite p-4 ring-1 ring-linha ring-inset sm:flex-row sm:items-center md:p-5">
+            <Smartphone className="size-9 shrink-0 text-ambar" strokeWidth={1.5} aria-hidden="true" />
+            <div className="flex-1">
+              <p className="font-semibold">Conheça o app da oficina</p>
+              <p className="mt-1 text-sm text-texto-2">É por ele que a Levi faz o orçamento, manda o link de acompanhamento e cobra com Pix. Abra a versão de teste, com dados de exemplo, e mexa à vontade: nada vai para o app de verdade.</p>
+            </div>
+            <a href="/teste/" target="_blank" rel="noopener" className="btn btn-primario btn-sm shrink-0">Testar o app</a>
+          </div>
         </Revelar>
 
         <p id="rastAnuncio" className="sr-only" aria-live="polite">{anuncio}</p>
