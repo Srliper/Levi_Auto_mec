@@ -134,6 +134,9 @@ document.addEventListener('click',e=>{
   else if(a==='compararFechar'){st.comparar=null;render()}
   else if(a==='qrAbrir'){st.qr=st.osId;render();carregarQR().then(()=>{if(st.qr)render()}).catch(()=>toast('Sem internet para gerar o QR agora'))}
   else if(a==='qrFechar'){st.qr=null;render()}
+  else if(a==='pixAbrir'){st.pix=st.osId;render();carregarQR().then(()=>{if(st.pix)render()}).catch(()=>toast('Sem internet para o QR: use o código copia e cola'))}
+  else if(a==='pixFechar'){st.pix=null;render()}
+  else if(a==='pixCopiar'){const txt=(document.getElementById('pixCC')||{}).value||'';try{navigator.clipboard.writeText(txt).then(()=>toast('Código Pix copiado'),()=>fallbackCopiar(txt))}catch(_){fallbackCopiar(txt)}}
   else if(a==='qrMarklife'){const o=db.os.find(x=>x.id===st.qr);if(o&&window.qrcode)enviarEtiqueta(o).catch(()=>toast('Não foi possível gerar a imagem'))}
   else if(a==='qrImprimir'){document.body.classList.add('so-etiqueta');window.print();setTimeout(()=>document.body.classList.remove('so-etiqueta'),1000)}
   else if(a==='irNuvem'){aba('config');setTimeout(()=>document.getElementById('nuvem')?.scrollIntoView({block:'start'}),60)}

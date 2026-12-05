@@ -82,6 +82,7 @@ function secaoPagamento(o){
       <label>Valor (R$)<input id="pgValor" inputmode="decimal" value="${String(livre.toFixed(2)).replace('.',',')}"></label>
       <label class="span" id="pgVencBox" hidden>Vencimento do fiado<input id="pgVenc" type="date" value="${(()=>{const d=new Date();d.setDate(d.getDate()+30);return d.toISOString().slice(0,10)})()}"></label></div>
       <div id="pgMsg"></div><button class="btn primary full" data-act="pgRegistrar">Registrar pagamento</button>`:''}
+    ${podeReg&&livre>0?(pixChave()?`<button class="btn full" data-act="pixAbrir">Cobrar com Pix (QR Code e copia e cola)</button>`:`<p class="small muted" style="margin:0">Para cobrar com Pix pelo app, cadastre a chave Pix em Ajustes.</p>`):''}
   </div>`;
 }
 const Aprov=(()=>{
@@ -260,8 +261,8 @@ const Rastreio=(()=>{
   const link=t=>new URL('acompanhar/?t='+t,location.href.split('#')[0].split('?')[0]).href;
   const token=()=>[...crypto.getRandomValues(new Uint8Array(18))].map(b=>b.toString(16).padStart(2,'0')).join('');
   const publicado={};
-  function dados(o){const k=carro(o.carroId)||{};return{oficina:db.cfg.nome,num:nOS(o.num),veiculo:`${k.modelo||''} ${k.ano||''}`.trim(),placa:k.placa||'',status:o.status,peca:o.peca?{desc:o.peca.desc,previsao:o.peca.previsao?dataBR(o.peca.previsao):''}:null}}
-  const assinatura=o=>o.status+'|'+(o.peca?o.peca.desc+o.peca.previsao:'');
+  function dados(o){const k=carro(o.carroId)||{};return{oficina:db.cfg.nome,num:nOS(o.num),veiculo:`${k.modelo||''} ${k.ano||''}`.trim(),placa:k.placa||'',status:o.status,peca:o.peca?{desc:o.peca.desc,previsao:o.peca.previsao?dataBR(o.peca.previsao):''}:null,pix:o.status==='pronto'&&pixDaOS(o)?{cc:pixDaOS(o).cc,valor:brl(pixDaOS(o).valor)}:null}}
+  const assinatura=o=>o.status+'|'+(o.peca?o.peca.desc+o.peca.previsao:'')+'|'+((pixDaOS(o)||{}).cc||'');
   async function criar(o){const t=token();await Nuvem.api('/rest/v1/rastreios',{metodo:'POST',prefer:'return=minimal',corpo:{token:t,os_id:o.id,dados:dados(o)}});o.rastreio={token:t};publicado[o.id]=assinatura(o);registrar(o,'Link de acompanhamento criado');save();return link(t)}
   function verificar(){if(!Aprov.pronto())return;for(const o of db.os){if(!o.rastreio)continue;const a=assinatura(o);if(publicado[o.id]===a)continue;publicado[o.id]=a;
     Nuvem.api('/rest/v1/rastreios?on_conflict=token',{metodo:'POST',prefer:'resolution=merge-duplicates,return=minimal',corpo:{token:o.rastreio.token,os_id:o.id,dados:dados(o),atualizado_em:new Date().toISOString()}}).catch(()=>{delete publicado[o.id]})}}
@@ -465,3 +466,35 @@ function render(){
 }
 const setTitulo=t=>{aplicarMarca();document.getElementById('titulo').textContent=t};
 
+
+// ---------- Pix direto na conta da oficina (padrão BR Code do Banco Central, sem gateway e sem taxa) ----------
+const PIX_TIPOS={cpf:'CPF ou CNPJ',cel:'Celular',email:'E-mail',aleatoria:'Chave aleatória'};
+const pixTexto=(t,n)=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').replace(/\s+/g,' ').trim().toUpperCase().slice(0,n);
+function pixChave(cf=db.cfg){const v=String(cf.pixChave||'').trim();if(!v)return '';
+  if(cf.pixTipo==='cel'){let d=v.replace(/\D/g,'');if(d.length<=11)d='55'+d;return '+'+d}
+  if(cf.pixTipo==='cpf')return v.replace(/\D/g,'');
+  if(cf.pixTipo==='email')return v.toLowerCase();
+  return v}
+function pixCRC(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+const pixCampo=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+// Texto "Pix copia e cola" (o mesmo que vai dentro do QR Code)
+function pixCopiaCola(valor,txid,cf=db.cfg){const k=pixChave(cf);if(!k)return '';
+  const conta=pixCampo('00','BR.GOV.BCB.PIX')+pixCampo('01',k);
+  const nome=pixTexto(cf.pixNome||cf.nome,25)||'OFICINA',cidade=pixTexto(cf.pixCidade||'Sao Miguel Arcanjo',15)||'BRASIL';
+  const tx=String(txid||'').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***';
+  const s=pixCampo('00','01')+pixCampo('26',conta)+pixCampo('52','0000')+pixCampo('53','986')+(Number(valor)>0?pixCampo('54',Number(valor).toFixed(2)):'')
+    +pixCampo('58','BR')+pixCampo('59',nome)+pixCampo('60',cidade)+pixCampo('62',pixCampo('05',tx))+'6304';
+  return s+pixCRC(s)}
+const pixDaOS=o=>{const v=livreDe(o);return v>0&&pixChave()?{valor:v,cc:pixCopiaCola(v,(db.cfg.sigla||'OS')+nOS(o.num))}:null};
+function visorPix(o){
+  const p=pixDaOS(o);if(!p)return '';const k=carro(o.carroId)||{},c=cliente(k.clienteId)||{};let svg='<p class="small">Carregando o QR Code…</p>';
+  if(window.qrcode){const q=qrcode(0,'M');q.addData(p.cc);q.make();svg=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+  return `<div class="visor" role="dialog" aria-label="Cobrar com Pix" style="overflow:auto"><div class="row between"><strong>Cobrar com Pix</strong><button class="btn" data-act="pixFechar" style="min-height:40px">Fechar</button></div>
+    <div class="paper" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:360px;width:100%;margin:0 auto">
+      <div style="width:220px;max-width:100%">${svg}</div><b style="font-size:1.7rem">${brl(p.valor)}</b>
+      <span class="small">${h(db.cfg.pixNome||db.cfg.nome)} · Serviço nº ${nOS(o.num)}</span>
+      <span class="small">O cliente aponta a câmera do app do banco para o QR, ou cola o código abaixo em "Pix copia e cola".</span>
+      <textarea id="pixCC" readonly rows="4" style="width:100%;font-size:.72rem;word-break:break-all">${h(p.cc)}</textarea></div>
+    <button class="btn primary" data-act="pixCopiar">Copiar o código Pix</button>
+    ${c.tel?`<a class="btn" style="background:#1f9d55;color:#fff;border-color:#1f9d55" href="${zapLink(c.tel,p.cc)}" target="_blank" rel="noopener">Mandar só o código no WhatsApp (fácil de copiar)</a>`:''}
+    <p class="small" style="color:#fff;text-align:center;margin:0">Quando o Pix cair na conta, registre o pagamento com a forma "Pix".</p></div>`}

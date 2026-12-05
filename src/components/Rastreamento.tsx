@@ -105,6 +105,23 @@ function Trilho({ atual }: { atual: number }) {
   );
 }
 
+// Carro pronto: o cliente paga direto na conta da oficina pelo Pix copia e cola (sem taxa, sem intermediário)
+function PagarPix({ cc, valor }: { cc: string; valor?: string }) {
+  const [msg, setMsg] = useState('');
+  const copiar = () => {
+    const ok = () => setMsg('Código copiado! Agora cole no app do seu banco, em "Pix copia e cola".');
+    try { navigator.clipboard.writeText(cc).then(ok, () => setMsg(cc)); } catch { setMsg(cc); }
+  };
+  return (
+    <div id="rastPix" className="mt-6 flex flex-col items-start gap-3 rounded-2xl bg-verde/10 p-4 ring-1 ring-verde/40 ring-inset sm:flex-row sm:items-center">
+      <p className="grow"><b className="block text-lg">Pague com Pix{valor ? `: ${valor}` : ''}</b>
+        <span className="text-sm text-texto-2">O valor cai direto na conta da oficina.</span></p>
+      <button type="button" onClick={copiar} className="btn btn-primario btn-sm">Copiar código Pix</button>
+      {msg && <p role="status" className="w-full text-sm break-all text-verde sm:order-last">{msg}</p>}
+    </div>
+  );
+}
+
 export default function Rastreamento() {
   const reduz = useReducedMotion();
   const [codigo, setCodigo] = useState('');
@@ -254,6 +271,7 @@ export default function Rastreamento() {
                   </p>
                 )}
                 <Trilho atual={i} />
+                {dados.pix && <PagarPix cc={dados.pix.cc} valor={dados.pix.valor} />}
                 <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-linha pt-5">
                   <p className="text-sm text-texto-3">{dados.atualizado ? `Atualizado em ${dados.atualizado}. Esta tela se atualiza sozinha.` : ''}</p>
                   <ZapLink className="btn btn-zap btn-sm" numero={dados.tel}
