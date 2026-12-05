@@ -19,8 +19,8 @@ export interface Servico {
 export interface Dica { titulo: string; resumo: string; texto: string }
 export interface Depoimento { nome: string; cidade?: string; estrelas: number; texto: string }
 
-// Ficha da oficina no Google (o link que o Levi mandou). Mapa, rota e avaliações apontam para ela.
-const FICHA_GOOGLE = 'https://www.google.com/search?kgmid=/g/11fr1nzj64&q=Auto+Mec%C3%A2nica+Levi';
+// Local da oficina no Google Maps (o link que o Levi mandou). Endereço e avaliações apontam para ele.
+const FICHA_GOOGLE = 'https://maps.app.goo.gl/4oqgvptNpKwpTDEF6';
 const BUSCA_MAPA = 'Auto Mecânica Levi, São Miguel Arcanjo - SP';
 
 export const SITE = {
